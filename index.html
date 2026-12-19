@@ -44,7 +44,7 @@ button:hover{background:#e8e8e8;}
 /* ===== CAPTURE (shared by mobile and desktop) ===== */
 .cap{position:fixed;inset:0;z-index:600;background:#000000;color:#f2f2ef;display:flex;flex-direction:column;}
 .cap *{color:inherit;}
-.cap .serif,.mob-app .serif{font-family:'Newsreader',Georgia,serif!important;font-weight:400;letter-spacing:-0.01em;}
+.cap .serif,.mob-app .serif{font-weight:600;letter-spacing:-0.025em;}
 .cap .lbl,.mob-app .lbl{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8d8d88;font-weight:500;}
 .cap .acc,.mob-app .acc{color:#5b9cf2;}
 .cap-head{padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
@@ -90,7 +90,6 @@ button:hover{background:#e8e8e8;}
 /* ===== MOBILE ===== */
 .mob-app{display:none;}
 @media(max-width:700px){
-.desk-app{display:none!important;}
 body{background:#000000;}
 .mob-app{display:flex;flex-direction:column;height:100dvh;height:-webkit-fill-available;background:#000000;color:#f2f2ef;overflow:hidden;}
 .mob-app input,.mob-app textarea,.mob-app select{background:#161616;border:1px solid #262626;color:#f2f2ef;border-radius:0;font-size:16px;}
@@ -187,6 +186,39 @@ button.kpr:hover .n{text-decoration:underline;text-underline-offset:3px;}
 .bar .drop button,.bar .drop label{display:block;width:100%;text-align:left;padding:7px 18px;}
 .bar .drop button:hover,.bar .drop label:hover{background:#ffffff;color:#000000;}
 .desk-app .sbar{width:100%;max-width:1440px;margin:0 auto;padding:2px 32px;color:#ffffff;}
+/* ===== PHONE: same pages, one column ===== */
+@media(max-width:700px){
+html,body{overflow-x:hidden;}
+.bar{height:auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0;position:sticky;top:0;z-index:120;}
+.bar nav{flex-wrap:wrap;gap:8px;justify-content:flex-end;}
+.bar button.logo,.bar button.logo:hover{margin-right:auto;font-size:21px;}
+.bar .links{order:9;flex:0 0 calc(100% + 32px);margin:2px -16px 0;padding:0 16px;gap:22px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid #2a2a2a;}
+.bar .links::-webkit-scrollbar{display:none;}
+.bar .links button{padding:10px 0 12px;font-size:14px;flex:none;}
+.bar .links button:hover{text-decoration:none;}
+.bar .links button[aria-current]{text-decoration:none;box-shadow:inset 0 -2px 0 #ffffff;}
+.bar button.fill,.bar button.line{padding:6px 14px!important;}
+.bar button.line{padding:5px 13px!important;}
+.desk-app .sbar{padding:6px 16px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.desk-app .sbar>span{white-space:nowrap;}
+.page{padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 48px)!important;}
+.greet>div:last-child{display:none;}
+.desk-app [style*="grid-template-columns: 1fr 1fr"],.desk-app [style*="grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr)"],.desk-app [style*="grid-template-columns: 210px"],.desk-app [style*="grid-template-columns: 236px"],.desk-app [style*="grid-template-columns: 160px"],.bfs{grid-template-columns:minmax(0,1fr)!important;}
+.bfs{gap:6px 0;}
+.desk-app [style*="max-width: 220px"]{display:none!important;}
+.desk-app input,.desk-app select,.desk-app textarea{font-size:16px!important;}
+.td-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:6px;margin:0 -12px;padding:0 12px 8px;-webkit-overflow-scrolling:touch;}
+.td-col{flex:0 0 78vw;scroll-snap-align:center;min-height:calc(100dvh - 230px);}
+.calcell{padding:4px 2px!important;min-height:0!important;}
+.calcell>div{padding-left:2px!important;padding-right:2px!important;}
+.cx-page{zoom:.86;padding:18px 16px 24px!important;}
+.cx-page .cx-h1{font-size:24px;}
+button.kpr .n{width:auto!important;flex:1!important;}
+button.kpr .n+span{display:none;}
+.modal{padding:18px;}
+.overlay{align-items:flex-end;padding:0;}
+.overlay .modal{width:100%!important;max-height:86dvh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);}
+}
 </style>
 </head>
 <body>
@@ -1867,6 +1899,7 @@ const td=today(),tw=cxMon(td);
 const [s,setS]=useState({kind:"week",key:tw,month:td.slice(0,7),end:tw,f:-1});
 const [edit,setEdit]=useState(null);const [add,setAdd]=useState({g:0,t:"",d:today()});
 const go=o=>{setEdit(null);setS(x=>({...x,open:0,...o}));};
+useEffect(()=>{const n=document.querySelector('section[aria-label="Work per day"]');if(n)n.scrollLeft=n.scrollWidth;},[]);
 useEffect(()=>{if(jump&&jump.week)go({kind:"week",key:jump.week,month:jump.week.slice(0,7)});},[jump]);
 const recs=useMemo(()=>{const m={};(workWeeks||[]).forEach(w=>{let items=w.items;if(typeof items==="string"){try{items=JSON.parse(items);}catch(e){items=[];}}m[w.week]={week:w.week,headline:w.headline||"",items:Array.isArray(items)?items:[]};});return m;},[workWeeks]);
 const DAY=useMemo(()=>{
@@ -1932,7 +1965,7 @@ return <div className="cx-page">
 }
 
 const cxColor=n=>{const g=cxGroup(n);return g<0?"#716c65":CX_DEEP[g];};
-const Seg=({items,value,onPick})=><div style={{display:"inline-flex",background:"rgba(255,255,255,0.06)"}}>{items.map(([k,l])=><button key={k} aria-pressed={value===k} onClick={()=>onPick(k)} style={{fontSize:12,padding:"6px 14px",border:"none",background:value===k?"rgba(255,255,255,0.15)":"transparent",color:"#ffffff",cursor:"pointer",fontWeight:value===k?500:400}}>{l}</button>)}</div>;
+const Seg=({items,value,onPick})=><div style={{display:"inline-flex",background:"rgba(255,255,255,0.06)"}}>{items.map(([k,l])=><button key={k} aria-pressed={value===k} onClick={()=>onPick(k)} style={{fontSize:12,padding:"6px 14px",border:"none",background:value===k?"rgba(255,255,255,0.15)":"transparent",color:"#ffffff",cursor:"pointer",fontWeight:value===k?500:400,whiteSpace:"nowrap"}}>{l}</button>)}</div>;
 const SMALL=["a","an","and","the","of","on","in","to","for","or","at","by","with","vs","from"];
 const titleCase=t=>String(t||"").split(" ").map((w,i)=>i&&SMALL.includes(w)?w:w.split("-").map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join("-")).join(" ");
 /* which project a line of the brief is about, for its color square */
@@ -1946,6 +1979,7 @@ useEffect(()=>{if(view0&&view0.p&&Date.now()-view0.t<3000)setView("project");},[
 const pick=v=>{setView(v);setAdding("");try{localStorage.setItem("todo_view",v);}catch(e){}};
 const [week,setWeek]=useState(cxMon(td)),[drag,setDrag]=useState(null),[over,setOver]=useState(null),[adding,setAdding]=useState(""),[draft,setDraft]=useState(""),[edit,setEdit]=useState(null),[showDone,setShowDone]=useState(false),[going,setGoing]=useState({});
 const focusP=view0&&view0.p;
+useEffect(()=>{if(view!=="week"||window.innerWidth>700)return;const n=document.querySelector(".td-col[data-now]");if(n)n.parentElement.scrollLeft=n.offsetLeft-n.parentElement.offsetLeft-24;},[view,week]);
 const own=projects.filter(p=>!p.parentId||cxGroup(p.name)===0).map(p=>({id:p.id,name:p.name==="Syria"?"Business Development":p.name})).sort((a,b)=>{const k=p=>{const g=cxGroup(p.name);return p.id===focusP?-1:g<0?9:g;};return k(a)-k(b);});
 const projCol=t=>{const p=projects.find(x=>x.id===t.projectId);if(!p)return "_none";if(own.some(c=>c.id===p.id))return p.id;return p.parentId&&own.some(c=>c.id===p.parentId)?p.parentId:"_none";};
 const pr=t=>t.priority==="High"||t.priority==="Medium"?t.priority:"Low";
@@ -1977,13 +2011,13 @@ const Tile=t=>{const n=pname(t),late=t.dueDate&&t.dueDate<td,g=going[t.id];retur
   </div></div>;};
 return <div>
   <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12,gap:10,flexWrap:"wrap"}}>
-    <div style={{display:"flex",alignItems:"center",gap:16}}><Seg items={[["project","By Project"],["week","By Week"],["priority","By Priority"]]} value={view} onPick={pick}/>
+    <div style={{display:"flex",alignItems:"center",gap:"10px 16px",flexWrap:"wrap"}}><Seg items={[["project","By Project"],["week","By Week"],["priority","By Priority"]]} value={view} onPick={pick}/>
       {view==="week"&&<div style={{display:"flex",alignItems:"center",gap:10}}><button style={nav} aria-label="Previous week" onClick={()=>setWeek(cxPlus(week,-7))}>‹</button><span style={{fontWeight:600,fontSize:15,color:"#fff",minWidth:96,textAlign:"center"}}>{cxRange(week)}</span><button style={nav} aria-label="Next week" onClick={()=>setWeek(cxPlus(week,7))}>›</button>{week!==cxMon(td)&&<button style={{...nav,fontSize:12,padding:"5px 12px"}} onClick={()=>setWeek(cxMon(td))}>This Week</button>}</div>}</div>
     <button style={{...nav,fontSize:12,padding:"6px 14px",background:showDone?"rgba(255,255,255,0.15)":"rgba(255,255,255,0.06)"}} aria-expanded={showDone} onClick={()=>setShowDone(!showDone)}>Done This Week · {done.length}</button>
   </div>
   {showDone&&<div className="card" style={{padding:"12px 20px",marginBottom:12}}>{done.map(t=><div key={t.id} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderBottom:"0.5px solid #f0f0ee",fontSize:13}}><span style={{flex:1,color:"#999",textDecoration:"line-through"}}>{t.title}</span><span className="proj-tag" style={{"--pc":cxColor(pname(t))}}>{pname(t)}</span><button onClick={()=>upd(t.id,{status:"todo",completedAt:""})} style={{background:"none",border:"none",padding:0,fontSize:11,color:"#4f6ef7"}}>Put Back</button></div>)}{done.length===0&&<div style={{fontSize:13,color:"#999"}}>Nothing checked off in the last week</div>}</div>}
   <div className="td-grid" style={view==="project"?{gridAutoFlow:"column",gridAutoColumns:"minmax(200px,1fr)",overflowX:"auto"}:{gridTemplateColumns:"repeat("+cols.length+",minmax(0,1fr))"}}>
-    {cols.map(c=>{const l=inCol(c.k),hot=over&&over.c===c.k&&!over.b&&drag;return <section key={c.k} aria-label={c.t} onDragOver={e=>{e.preventDefault();if(!over||over.c!==c.k||over.b)setOver({c:c.k,b:null});}} onDrop={e=>{e.preventDefault();drop(c.k,null);}} className="td-col" style={{background:hot?"#eef1f6":"#ffffff",boxShadow:c.now?"inset 0 0 0 2px #4f6ef7":"none"}}>
+    {cols.map(c=>{const l=inCol(c.k),hot=over&&over.c===c.k&&!over.b&&drag;return <section key={c.k} aria-label={c.t} onDragOver={e=>{e.preventDefault();if(!over||over.c!==c.k||over.b)setOver({c:c.k,b:null});}} onDrop={e=>{e.preventDefault();drop(c.k,null);}} className="td-col" data-now={c.now?"1":undefined} style={{background:hot?"#eef1f6":"#ffffff",boxShadow:c.now?"inset 0 0 0 2px #4f6ef7":"none"}}>
       <div style={{display:"flex",alignItems:"center",gap:7,padding:"2px 4px 10px"}}>{c.c&&<i style={{width:8,height:8,background:c.c,flex:"none"}}/>}<span className="hd" style={{flex:1,color:c.now?"#4f6ef7":"#1a1a1a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{c.t}</span><span style={{fontSize:11,color:"#999"}}>{l.length||""}</span></div>
       {l.map(Tile)}
       {adding===c.k+"|"+view?<input autoFocus value={draft} placeholder="New task" aria-label={"New task, "+c.t} onChange={e=>setDraft(e.target.value)} onBlur={()=>{submit(c.k);setAdding("");}} onKeyDown={e=>{if(e.key==="Enter")submit(c.k);if(e.key==="Escape"){setDraft("");setAdding("");}}} style={{fontSize:13,padding:"7px 9px"}}/>:<button className="td-add" aria-label={"Add a task, "+c.t} onClick={()=>{setDraft("");setAdding(c.k+"|"+view);}}>+ Add task</button>}
@@ -2427,6 +2461,8 @@ return list;
 },[interactions,intFilter,intFilterProject,intPersonIds,contacts]);
 const dismissReminder=id=>setReminders(rs=>rs.filter(r=>r.id!==id));
 // ---- Mobile settings/auth screens ----
+const upcomingReminders=useMemo(()=>reminders.filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5),[reminders]);
+const overdueReminders=useMemo(()=>reminders.filter(r=>r.date<today()).sort((a,b)=>b.date.localeCompare(a.date)),[reminders]);
 if(isMobile&&showSettings)return(
 <MobShell>
 <div className="serif" style={{fontSize:34,marginBottom:4}}>Settings</div>
@@ -2473,7 +2509,7 @@ if(isMobile&&!imported)return(
 {syncStatus&&<p style={{fontSize:12,color:"#8d8d88",marginTop:12,textAlign:"center"}}>{syncStatus}</p>}
 </MobShell>
 );
-if(isMobile&&imported)return(
+if(false&&isMobile&&imported)return(
 <MobileApp
   contacts={contacts} interactions={interactions} groups={groups} projects={projects} tasks={tasks} setTasks={setTasks}
   intPersonIds={intPersonIds} intPersonIdsForDisplay={intPersonIdsForDisplay} contactGroups={contactGroups} contactName={contactName} lastInteraction={lastInteraction}
@@ -2494,8 +2530,6 @@ const bulkTag=remove=>{const g=bulkGroup.trim();if(!g||!bulkSel.length)return;if
 const setInNetwork=(c,v)=>{const upd={...c,in_network:v};setContacts(cs=>cs.map(x=>x.id===c.id?upd:x));setSelected(upd);if(sbUrl&&sbKey)sbFetch(sbUrl,sbKey,"contacts?id=eq."+c.id,"PATCH",{in_network:v}).catch(()=>setSyncStatus("Change failed to save"));};
 const saveEditContact=()=>{if(!editingContact)return;ensureGroups(editingContact.groupIds);setContacts(cs=>cs.map(c=>c.id===editingContact.id?{...editingContact}:c));setSelected({...editingContact});if(sbUrl&&sbKey)sbFetch(sbUrl,sbKey,"contacts?id=eq."+editingContact.id,"PATCH",{name:editingContact.name,email:editingContact.email||"",phone:editingContact.phone||"",company:editingContact.company||"",role:editingContact.role||"",location:editingContact.location||"",notes:editingContact.notes||"",group_ids:(editingContact.groupIds||[]).join(",")}).catch(()=>{});setEditingContact(null);};
 const addInteraction=()=>{if(!inf.date||inf.contactIds.length===0)return;const ni={id:"i_"+Date.now(),personIds:inf.contactIds,type:inf.type||"Manual",date:inf.date,note:inf.note,projectId:inf.projectId||""};setInteractions(is=>[ni,...is]);if(sbUrl&&sbKey)sbFetch(sbUrl,sbKey,"interactions","POST",[{id:ni.id,person_id:inf.contactIds[0],person_ids:inf.contactIds.join(","),type:ni.type,date:inf.date,note:inf.note,project_id:inf.projectId||""}]).catch(()=>{});setInf({contactIds:[],date:"",note:"",type:"",projectId:""});setShowAddInteraction(false);};
-const upcomingReminders=useMemo(()=>reminders.filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5),[reminders]);
-const overdueReminders=useMemo(()=>reminders.filter(r=>r.date<today()).sort((a,b)=>b.date.localeCompare(a.date)),[reminders]);
 const overlapping=filterGroup!=="All"&&filterGroup2!=="All"&&filterGroup!==filterGroup2;
 const nb=active=>({cursor:"pointer",borderRadius:0,padding:"4px 10px",border:"none",background:active?"rgba(255,255,255,0.15)":"transparent",color:active?"#fff":"#ffffff",fontSize:13,fontWeight:active?500:400});
 const ab=bg=>({padding:"4px 12px",borderRadius:0,background:bg,border:"none",color:"#000000",fontSize:13,fontWeight:500,cursor:"pointer"});
@@ -2580,14 +2614,14 @@ return(
 {syncStatus&&syncStatus.includes("failed")&&<div className="sbar" style={{color:"#ff6b6b"}}>{syncStatus}</div>}
 {syncStatus&&syncStatus.includes("Investor Log")&&<div className="sbar" style={{color:syncStatus.includes("missing")||syncStatus.includes("NOT")?"#ff6b6b":"#ffffff"}}>{syncStatus}</div>}
 {claudeUpdates.length>0&&<div className="sbar" style={{color:"#ffffff",display:"flex",alignItems:"center",gap:14}}><span style={{fontWeight:600}}>Claude updated Collective</span><span style={{color:"#ffffff",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{claudeUpdates.slice(0,3).map(u=>u.summary).join(" · ")}{claudeUpdates.length>3?" · and "+(claudeUpdates.length-3)+" more":""}</span><button onClick={markUpdatesSeen} style={{background:"none",border:"none",color:"#ffffff",textDecoration:"underline",fontSize:11,padding:0,cursor:"pointer"}}>Got it</button></div>}
-<div style={{flex:1,padding:"14px 32px 40px",maxWidth:1440,width:"100%",margin:"0 auto"}}>
+<div className="page" style={{flex:1,padding:"14px 32px 40px",maxWidth:1440,width:"100%",margin:"0 auto"}}>
 {selected&&(<button onClick={goBack} style={{marginBottom:12,padding:"4px 14px",borderRadius:0,background:"rgba(255,255,255,0.1)",border:"none",color:"#ffffff",fontSize:13,cursor:"pointer"}}>← Back</button>)}
 {/* MORNING BRIEF */}
 {tab==="brief"&&!selected&&<BriefView briefs={briefs} onRefresh={()=>loadBriefs(sbUrl,sbKey)}/>}
 {/* DASHBOARD */}
 {tab==="dashboard"&&!selected&&(
 <div>
-<div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:16}}>
+<div className="greet" style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:16}}>
 <div style={{fontSize:20,fontWeight:600,color:"#fff"}}><AnimatedText text={((()=>{const h=new Date().getHours();return h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening";})()+", Rose")} staggerDelay={0.04}/></div>
 <div style={{fontSize:11,color:"#ffffff"}}>{fmtNum(contacts.length)} contacts · {fmtNum(interactions.length)} interactions · {tasks.filter(t=>t.status!=="done").length} tasks</div>
 </div>
@@ -2844,7 +2878,7 @@ return(
 </div>
 <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",marginBottom:4}}>{DAYS.map(d=><div key={d} style={{textAlign:"center",fontSize:11,color:"#ffffff",padding:"3px 0"}}>{d}</div>)}</div>
 <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gridAutoRows:calRowH+"px",gap:3}}>
-{calCells.map((d,i)=>{if(!d)return React.createElement("div",{key:i});const ds=cy+"-"+String(cm+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");const hits=intsOnDate(ds).filter(x=>calGroup[x.id]!==-1);const isToday=new Date().toDateString()===new Date(ds+"T00:00:00").toDateString();return(<div key={i} style={{minHeight:100,background:"#fff",borderRadius:0,padding:"6px 8px",border:isToday?"2px solid #4f6ef7":"none"}}><div style={{fontSize:11,fontWeight:isToday?700:400,color:isToday?"#4f6ef7":"#999",marginBottom:3}}>{d}</div>{hits.slice(0,calMax).map(h=>{const cg=calGroup[h.id]===undefined?5:calGroup[h.id],col=calBy==="p"?{bg:CX_FILL[cg],text:CX_INK[cg]}:intColor(h.type);const ids=intPersonIdsForDisplay(h);return <div key={h.id} onClick={e=>{e.stopPropagation();setIntFilter("");setIntFilterProject("");goTab("interactions");setHighlightIntId(h.id);}} style={{fontSize:9,background:col.bg,color:col.text,borderRadius:0,padding:"1px 4px",marginBottom:2,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontWeight:500,cursor:"pointer"}} title="Click to open this interaction">{ids.map(id=>contactName(id)).join(", ")||"Unknown"}</div>;})}{hits.length>calMax&&<div onClick={e=>{e.stopPropagation();setDashPopup({date:ds,hits});}} style={{fontSize:9,color:"#4f6ef7",cursor:"pointer",fontWeight:500}}>+{hits.length-calMax} more</div>}</div>);})}
+{calCells.map((d,i)=>{if(!d)return React.createElement("div",{key:i});const ds=cy+"-"+String(cm+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");const hits=intsOnDate(ds).filter(x=>calGroup[x.id]!==-1);const isToday=new Date().toDateString()===new Date(ds+"T00:00:00").toDateString();return(<div key={i} className="calcell" style={{minHeight:100,background:"#fff",borderRadius:0,padding:"6px 8px",border:isToday?"2px solid #4f6ef7":"none"}}><div style={{fontSize:11,fontWeight:isToday?700:400,color:isToday?"#4f6ef7":"#999",marginBottom:3}}>{d}</div>{hits.slice(0,calMax).map(h=>{const cg=calGroup[h.id]===undefined?5:calGroup[h.id],col=calBy==="p"?{bg:CX_FILL[cg],text:CX_INK[cg]}:intColor(h.type);const ids=intPersonIdsForDisplay(h);return <div key={h.id} onClick={e=>{e.stopPropagation();setIntFilter("");setIntFilterProject("");goTab("interactions");setHighlightIntId(h.id);}} style={{fontSize:9,background:col.bg,color:col.text,borderRadius:0,padding:"1px 4px",marginBottom:2,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontWeight:500,cursor:"pointer"}} title="Click to open this interaction">{ids.map(id=>contactName(id)).join(", ")||"Unknown"}</div>;})}{hits.length>calMax&&<div onClick={e=>{e.stopPropagation();setDashPopup({date:ds,hits});}} style={{fontSize:9,color:"#4f6ef7",cursor:"pointer",fontWeight:500}}>+{hits.length-calMax} more</div>}</div>);})}
 </div>
 </div>
 )}
