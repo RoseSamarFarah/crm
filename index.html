@@ -232,6 +232,7 @@ button.kpr .n+span{display:none;}
 .overlay{align-items:flex-end;padding:0;}
 .overlay .modal{width:100%!important;max-height:86dvh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);}
 }
+.totop{position:fixed;right:4px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:24px;height:24px;padding:0;border:0;background:rgba(0,0,0,0.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:300;opacity:0;pointer-events:none;transition:opacity .2s;}.totop.on{opacity:1;pointer-events:auto;}.totop:hover{background:#000;}.totop svg{width:14px;height:14px;flex:none;display:block;}
 </style>
 </head>
 <body>
@@ -1907,6 +1908,7 @@ const CxKey=({type})=><div style={{display:"flex",flexWrap:"wrap",gap:"5px 18px"
 const CxSeg=({on,onClick,children,small})=><button className="cx-seg" onClick={onClick} aria-pressed={!!on} style={{height:small?34:36,borderRadius:7,padding:small?"0 10px":"0 13px",fontSize:small?15:16,fontWeight:500,background:on?"#000000":"#efefef",color:on?"#ffffff":"#404040"}}>{children}</button>;
 
 /* ---------- Work Log ---------- */
+function ToTop({onRefresh}){const [show,setShow]=React.useState(false);React.useEffect(()=>{const f=()=>setShow(window.scrollY>500);f();window.addEventListener("scroll",f,{passive:true});return()=>window.removeEventListener("scroll",f);},[]);return <button className={"totop"+(show?" on":"")} aria-label="Back to top and refresh" title="Back to top and refresh" onClick={()=>{window.scrollTo({top:0,behavior:"smooth"});onRefresh&&onRefresh();}}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 13V3"/><path d="M3.5 7.5L8 3l4.5 4.5"/></svg></button>;}
 function WorkLogPage({workLog,interactions,contacts,projects,workWeeks,saveWeek,addWorkLog,openInteraction,jump}){
 const td=today(),tw=cxMon(td);
 const [s,setS]=useState({kind:"week",key:tw,month:td.slice(0,7),end:tw,f:-1});
@@ -2894,7 +2896,7 @@ return(
 </div>
 </div>
 )}
-<button className="foot" onClick={()=>{setSbUrlInput(sbUrl);setSbKeyInput(sbKey);setShowSettings(true);}}>Settings</button>
+<ToTop onRefresh={()=>{if(sbUrl&&sbKey){loadFromSupabase(sbUrl,sbKey);loadWorkLog(sbUrl,sbKey);loadWorkWeeks(sbUrl,sbKey);loadBriefs(sbUrl,sbKey);loadTasks();}}}/><button className="foot" onClick={()=>{setSbUrlInput(sbUrl);setSbKeyInput(sbKey);setShowSettings(true);}}>Settings</button>
 </div>
 {dashPopup&&(
 <div className="overlay" onClick={()=>setDashPopup(null)}>
