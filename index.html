@@ -16,13 +16,13 @@
 <meta name="apple-mobile-web-app-title" content="Collective"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Hanken Grotesk','Segoe UI',Arial,sans-serif!important;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif!important;}
 body{background:#000000;color:#1a1a1a;font-size:14px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;}
 input,select,textarea{background:#f3f3f0;border:0.5px solid #ddd;border-radius:0;padding:8px 12px;color:#1a1a1a;outline:none;width:100%;font-size:16px;}
 input:focus,select:focus,textarea:focus{border-color:#4f6ef7;}
@@ -70,18 +70,18 @@ button:hover{background:#e8e8e8;}
 @keyframes capSpin{to{transform:rotate(360deg)}}
 .cap-spin{width:28px;height:28px;border:2px solid #333;border-top-color:#5b9cf2;border-radius:50%;animation:capSpin 0.9s linear infinite;margin:0 auto;}
 /* ===== COLLECTIVE REDESIGN, DEC 2026 ===== */
-.cx-page{font-size:16px;line-height:1.45;color:#000000;padding:30px 32px 56px;}
+.cx-page{font-size:13px;line-height:1.45;color:#000000;padding:18px 22px 40px;}
 .cx-page button,.cx-nav button,.cx-top button,button.cx-menu{border:0;background:none;border-radius:0;padding:0;color:inherit;line-height:inherit;}
 .cx-page button:focus-visible,.cx-nav button:focus-visible,.cx-top button:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px;}
-.cx-h1{font-size:44px;line-height:1;font-weight:500;letter-spacing:-0.025em;}
-.cx-h2{font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-0.015em;}
+.cx-h1{font-size:22px;line-height:1;font-weight:600;letter-spacing:-0.02em;}
+.cx-h2{font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.015em;}
 .cx-page .cx-day:hover{background:#efefef!important;}
 .cx-page .cx-row:hover{background:#f7f7f7;}
 .cx-page .cx-plus:hover,.cx-page .cx-arrow:hover{background:#efefef;color:#000000;}
-.cx-page button.cx-arrow{width:34px;height:34px;border-radius:7px;font-size:20px;line-height:1;}
+.cx-page button.cx-arrow{width:24px;height:24px;border-radius:5px;font-size:14px;line-height:1;}
 .cx-page button.cx-arrow:disabled{opacity:.25;cursor:default;}
-.cx-page .cx-in{width:100%;min-height:38px;border:1px solid #d4d4d4;border-radius:7px;background:#ffffff;padding:8px 10px;font-size:15px;line-height:1.35;color:#000000;resize:vertical;}
-.cx-page select.cx-in{padding:0 8px;height:38px;}
+.cx-page .cx-in{width:100%;min-height:30px;border:1px solid #d4d4d4;border-radius:7px;background:#ffffff;padding:6px 8px;font-size:12px;line-height:1.35;color:#000000;resize:vertical;}
+.cx-page select.cx-in{padding:0 8px;height:30px;}
 .cx-page .cx-in:focus{border-color:#000000;}
 .cx-page input::placeholder,.cx-page textarea::placeholder{color:#6b6b6b;}
 .cx-card{box-shadow:inset 0 0 0 1px #dedede;transition:box-shadow .18s ease;}
@@ -92,7 +92,7 @@ button:hover{background:#e8e8e8;}
 .cx-pop{animation:cxPop .42s cubic-bezier(.3,1.6,.5,1) both;}
 .cx-draw{stroke-dasharray:13;stroke-dashoffset:0;animation:cxDraw .26s .1s ease-out both;}
 .cx-halo{position:absolute;inset:-2px;border-radius:50%;border:1.5px solid;opacity:0;animation:cxHalo .62s ease-out both;}
-.cx-spark{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px!important;border-radius:50%;opacity:0;animation:cxSpark .68s .06s cubic-bezier(.15,.7,.3,1) both;}
+.cx-spark{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px!important;border-radius:50%;opacity:0;animation:cxSpark .68s .06s cubic-bezier(.15,.7,.3,1) both;}
 .cx-gone{pointer-events:none;animation:cxFold .42s .78s ease-in-out both;}
 .cx-bump{display:inline-block;animation:cxBump .45s cubic-bezier(.3,1.6,.5,1) both;}
 .cx-toast{animation:cxRise .22s ease-out both;}
@@ -100,21 +100,21 @@ button:hover{background:#e8e8e8;}
 @keyframes cxPop{0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes cxDraw{from{stroke-dashoffset:13}to{stroke-dashoffset:0}}
 @keyframes cxHalo{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
-@keyframes cxSpark{0%{opacity:0;transform:rotate(var(--a)) translateY(-8px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-23px) scale(.5)}}
+@keyframes cxSpark{0%{opacity:0;transform:rotate(var(--a)) translateY(-8px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-18px) scale(.5)}}
 @keyframes cxFold{0%{grid-template-rows:minmax(0,1fr);opacity:1}45%{opacity:0}100%{grid-template-rows:minmax(0,0fr);opacity:0;margin-bottom:0}}
 @keyframes cxBump{0%{transform:translateY(5px);opacity:.2}100%{transform:none;opacity:1}}
 @keyframes cxRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cx-strike,.cx-pop,.cx-draw,.cx-halo,.cx-spark,.cx-bump,.cx-toast{animation:none}.cx-gone{animation-duration:.01s}}
-.cx-nav{flex:none;width:208px;background:#000000;padding:12px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:59px;align-self:flex-start;}
-.cx-nav button{display:flex;align-items:center;height:40px;border-radius:7px;padding:0 14px;font-size:16px;color:#b5b5b5;text-align:left;width:100%;}
+.cx-nav{flex:none;width:148px;background:#000000;padding:10px 8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:48px;align-self:flex-start;}
+.cx-nav button{display:flex;align-items:center;height:30px;border-radius:5px;padding:0 10px;font-size:13px;color:#b5b5b5;text-align:left;width:100%;}
 .cx-nav button:hover{background:#161616;color:#ffffff;}
 .cx-nav button.on{background:#1f1f1f;color:#ffffff;font-weight:500;}
-.cx-top{position:sticky;top:0;z-index:120;display:flex;align-items:center;gap:10px 16px;background:#000000;color:#ffffff;padding:11px 20px 11px 24px;border-bottom:1px solid #2a2a2a;height:59px;}
-.cx-top button.cx-ghost{height:36px;padding:0 12px;border-radius:7px;font-size:15px;color:#b5b5b5;}
+.cx-top{position:sticky;top:0;z-index:120;display:flex;align-items:center;gap:10px 16px;background:#000000;color:#ffffff;padding:8px 16px 8px 18px;border-bottom:1px solid #2a2a2a;height:48px;}
+.cx-top button.cx-ghost{height:28px;padding:0 10px;border-radius:5px;font-size:12px;color:#b5b5b5;}
 .cx-top button.cx-ghost:hover{background:#1f1f1f;color:#ffffff;}
-button.cx-menu,label.cx-menu{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:40px;padding:0 16px!important;font-size:15px;color:#000000!important;text-align:left;white-space:nowrap;cursor:pointer;}
+button.cx-menu,label.cx-menu{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:32px;padding:0 12px!important;font-size:12px;color:#000000!important;text-align:left;white-space:nowrap;cursor:pointer;}
 button.cx-menu:hover,label.cx-menu:hover{background:#f2f2f2!important;}
-@media(max-width:1000px){.cx-nav{width:150px;}.cx-page{padding:24px 20px 48px;}}
+@media(max-width:1000px){.cx-nav{width:128px;}.cx-page{padding:16px 16px 36px;}}
 /* ===== MOBILE ===== */
 .mob-app{display:none;}
 @media(max-width:700px){
@@ -1825,9 +1825,9 @@ const cxLastDay=m=>{const [y,mm]=m.split("-").map(Number);return m+"-"+String(ne
 const cxAddMonth=(m,n)=>{const [y,mm]=m.split("-").map(Number);return cxK(new Date(Date.UTC(y,mm-1+n,1))).slice(0,7);};
 /* logged work that was a call, meeting, or message already shows as a person in the calendar, so it gets no tile */
 const cxIsTalk=s=>/^(call|called|two calls|coffee|met |intro call|reached out|followed up|gently followed|emailed|messaged|replied|briefed|big outreach|new outreach|continued outreach|investor outreach|strategic outreach|investor meeting|weekly strategy meeting|set up a (call|meeting)|confirmed the (call|meeting)|updated omar|research portal: met|speaker outreach|advisory agreement: chased|spoke|invited)/i.test((s||"").trim());
-const CxSq=({g,size=9})=><span aria-hidden="true" style={{flex:"none",width:size,height:size,borderRadius:2,background:CX_DEEP[g]}}/>;
-const CxKey=({type})=><div style={{display:"flex",flexWrap:"wrap",gap:"6px 22px"}}>{type?Object.keys(CX_TYPE).map(n=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:15,color:"#404040"}}><span aria-hidden="true" style={{width:9,height:9,borderRadius:2,background:CX_TYPE[n][1]}}/>{n}</span>):CX_G.map((n,i)=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:15,color:"#404040"}}><CxSq g={i}/>{n}</span>)}</div>;
-const CxSeg=({on,onClick,children,small})=><button className="cx-seg" onClick={onClick} aria-pressed={!!on} style={{height:small?34:36,borderRadius:7,padding:small?"0 12px":"0 16px",fontSize:small?15:16,fontWeight:500,background:on?"#000000":"#efefef",color:on?"#ffffff":"#404040"}}>{children}</button>;
+const CxSq=({g,size=8})=><span aria-hidden="true" style={{flex:"none",width:size,height:size,borderRadius:2,background:CX_DEEP[g]}}/>;
+const CxKey=({type})=><div style={{display:"flex",flexWrap:"wrap",gap:"4px 16px"}}>{type?Object.keys(CX_TYPE).map(n=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:12,color:"#404040"}}><span aria-hidden="true" style={{width:7,height:7,borderRadius:2,background:CX_TYPE[n][1]}}/>{n}</span>):CX_G.map((n,i)=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:12,color:"#404040"}}><CxSq g={i}/>{n}</span>)}</div>;
+const CxSeg=({on,onClick,children,small})=><button className="cx-seg" onClick={onClick} aria-pressed={!!on} style={{height:small?25:27,borderRadius:5,padding:small?"0 10px":"0 12px",fontSize:small?12:12.5,fontWeight:500,background:on?"#000000":"#efefef",color:on?"#ffffff":"#404040"}}>{children}</button>;
 
 /* ---------- Work Log ---------- */
 function WorkLogPage({workLog,interactions,contacts,projects,workWeeks,saveWeek,addWorkLog,openInteraction,jump}){
@@ -1851,7 +1851,7 @@ const weekOn=s.kind==="week"?s.key:s.kind==="day"?cxMon(s.key):"";
 /* 11 weeks in the chart, moving back when you look at an earlier month */
 const winEnd=s.end,winStart=cxPlus(winEnd,-70),weeks=Array.from({length:11},(_,i)=>cxPlus(winStart,i*7));
 const months=[];for(let k=winStart;k<=cxPlus(winEnd,6);k=cxPlus(k,1)){const m=k.slice(0,7);const l=months[months.length-1];if(l&&l.m===m)l.n++;else months.push({m,n:1});}
-const maxBar=Math.max(8,...weeks.flatMap(w=>Array.from({length:7},(_,i)=>(DAY[cxPlus(w,i)]||{w:[]}).w.length)));const bh=Math.max(4,Math.min(11,Math.floor((112-(maxBar-1)*2)/maxBar)));
+const maxBar=Math.max(8,...weeks.flatMap(w=>Array.from({length:7},(_,i)=>(DAY[cxPlus(w,i)]||{w:[]}).w.length)));const bh=Math.max(4,Math.min(7,Math.floor((70-(maxBar-1)*2)/maxBar)));
 const toMonth=m=>{const f=cxMon(m+"-01"),l=cxMon(cxLastDay(m));let end=s.end;if(f<winStart)end=cxPlus(f,70);if(l>end)end=l;if(end>tw)end=tw;go({kind:"month",key:m,month:m,end});};
 const rows=[];for(let w=cxMon(s.month+"-01");w.slice(0,7)<=s.month;w=cxPlus(w,7))rows.push(w);
 const label=m=>MONTHS[Number(m.slice(5))-1];
@@ -1860,8 +1860,8 @@ const fromLog=ks=>{const by={};ks.forEach(k=>(DAY[k]||{rows:[]}).rows.forEach(r=
 const weekKeys=w=>Array.from({length:7},(_,i)=>cxPlus(w,i));
 const rec=w=>recs[w]||null;const itemsOf=w=>rec(w)&&rec(w).items.length?rec(w).items:fromLog(weekKeys(w));
 const line="1px solid #e3e3e3";
-const Tag=({g,children})=><span style={{display:"flex",alignItems:"center",gap:7,fontSize:15,marginBottom:4,color:"#5c5c5c"}}>{g!==undefined&&g>=0&&<CxSq g={g}/>}{children}</span>;
-const Step=({d,t})=><div style={{display:"flex",gap:12,padding:"0 0 10px",color:"#404040"}}><span style={{width:34,flex:"none",color:"#6b6b6b"}}>{d?cxDay3(d):""}</span><span style={{overflowWrap:"anywhere"}}>{t}</span></div>;
+const Tag=({g,children})=><span style={{display:"flex",alignItems:"center",gap:5,fontSize:12,marginBottom:4,color:"#5c5c5c"}}>{g!==undefined&&g>=0&&<CxSq g={g}/>}{children}</span>;
+const Step=({d,t})=><div style={{display:"flex",gap:9,padding:"0 0 7px",color:"#404040"}}><span style={{width:25,flex:"none",color:"#6b6b6b"}}>{d?cxDay3(d):""}</span><span style={{overflowWrap:"anywhere"}}>{t}</span></div>;
 const startEdit=()=>{const r=rec(s.key);setEdit({week:s.key,headline:r?r.headline:"",items:JSON.parse(JSON.stringify(r&&r.items.length?r.items:fromLog(weekKeys(s.key)).map(i=>({...i,t:i.t||""}))))});};
 const saveEdit=()=>{const items=edit.items.map(i=>({...i,t:(i.t||"").trim(),s:(i.s||[]).map(x=>({...x,t:(x.t||"").trim()})).filter(x=>x.t)})).filter(i=>i.t||i.s.length).map(i=>i.t?i:{...i,t:i.s[0].t});saveWeek({week:edit.week,headline:edit.headline.trim(),items});setEdit(null);};
 const ei=(i,patch)=>setEdit(e=>({...e,items:e.items.map((x,j)=>j===i?{...x,...patch}:x)}));
@@ -1870,63 +1870,63 @@ const addWork=()=>{const t=add.t.trim();if(!t)return;const p=CX_G[add.g],w=cxMon
   const r=rec(w);if(r&&r.items.length){const items=JSON.parse(JSON.stringify(r.items));items.push({p,t,s:[{d:s.key,t}]});saveWeek({...r,items});}setAdd(a=>({...a,t:""}));};
 const sel=s.kind==="day"?DAY[s.key]||{w:[],rows:[],p:[]}:null;
 const dayWork=s.kind==="day"?itemsOf(cxMon(s.key)).flatMap(i=>i.s.filter(x=>x.d===s.key).map(x=>({p:i.p,t:x.t}))):[];
-const back={height:32,padding:0,color:"#6b6b6b",fontSize:16,background:"none"};
+const back={height:24,padding:0,color:"#6b6b6b",fontSize:13,background:"none"};
 return <div className="cx-page">
   <h1 className="cx-h1">Work Log</h1>
-  <section aria-label="Work per day" style={{marginTop:24,overflowX:"auto"}}><div style={{minWidth:860}}>
-    <div style={{display:"flex"}}>{months.map(m=><button key={m.m} className="cx-day" onClick={()=>toMonth(m.m)} style={{flex:m.n+" 1 0",minWidth:0,height:40,borderRadius:6,padding:"0 10px",textAlign:"left",fontSize:17,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",background:s.month===m.m?"#efefef":"transparent",color:s.month===m.m?"#000000":"#6b6b6b"}}>{m.n>5?label(m.m):""}</button>)}</div>
-    <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>go({kind:"week",key:w,month:cxPlus(w,6).slice(0,7)!==w.slice(0,7)&&cxU(cxPlus(w,6)).getUTCDate()>3?cxPlus(w,6).slice(0,7):w.slice(0,7)})} style={{flex:"1 1 0",minWidth:0,borderRadius:8,padding:"12px 8px 8px",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
-      <span style={{display:"flex",gap:4,alignItems:"flex-end",height:112}}>{weekKeys(w).map(k=><span key={k} style={{flex:1,display:"flex",flexDirection:"column",gap:2}}>{(DAY[k]||{w:[]}).w.map((g,i)=><span key={i} style={{display:"block",height:bh,borderRadius:2,background:CX_DEEP[g]}}/>)}</span>)}</span>
-      <span style={{display:"block",marginTop:8,fontSize:14,whiteSpace:"nowrap",color:on?"#000000":"#6b6b6b"}}>{cxDm(w)}</span></button>;})}</div>
+  <section aria-label="Work per day" style={{marginTop:18,overflowX:"auto"}}><div style={{minWidth:636}}>
+    <div style={{display:"flex"}}>{months.map(m=><button key={m.m} className="cx-day" onClick={()=>toMonth(m.m)} style={{flex:m.n+" 1 0",minWidth:0,height:30,borderRadius:4,padding:"0 7px",textAlign:"left",fontSize:13,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",background:s.month===m.m?"#efefef":"transparent",color:s.month===m.m?"#000000":"#6b6b6b"}}>{m.n>5?label(m.m):""}</button>)}</div>
+    <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>go({kind:"week",key:w,month:cxPlus(w,6).slice(0,7)!==w.slice(0,7)&&cxU(cxPlus(w,6)).getUTCDate()>3?cxPlus(w,6).slice(0,7):w.slice(0,7)})} style={{flex:"1 1 0",minWidth:0,borderRadius:6,padding:"9px 6px 6px",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
+      <span style={{display:"flex",gap:4,alignItems:"flex-end",height:70}}>{weekKeys(w).map(k=><span key={k} style={{flex:1,display:"flex",flexDirection:"column",gap:2}}>{(DAY[k]||{w:[]}).w.map((g,i)=><span key={i} style={{display:"block",height:bh,borderRadius:2,background:CX_DEEP[g]}}/>)}</span>)}</span>
+      <span style={{display:"block",marginTop:6,fontSize:11.5,whiteSpace:"nowrap",color:on?"#000000":"#6b6b6b"}}>{cxDm(w)}</span></button>;})}</div>
   </div></section>
-  <div style={{display:"flex",flexWrap:"wrap",gap:28,marginTop:30,alignItems:"flex-start"}}>
-    <section aria-label="Calendar" style={{flex:"999 1 680px",minWidth:0}}>
-      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:10,marginBottom:12}}>
-        <div style={{display:"flex",alignItems:"center",gap:4}}><h2 className="cx-h2" style={{marginRight:6}}>{label(s.month)} {s.month.slice(0,4)}</h2><button className="cx-arrow" aria-label="Previous month" onClick={()=>toMonth(cxAddMonth(s.month,-1))}>‹</button><button className="cx-arrow" aria-label="Next month" disabled={s.month>=td.slice(0,7)} onClick={()=>toMonth(cxAddMonth(s.month,1))}>›</button></div>
-        <div style={{display:"flex",alignItems:"center",gap:10,fontSize:15}}><span style={{color:"#6b6b6b"}}>Color By</span><CxSeg small on={s.by==="p"} onClick={()=>setS(x=>({...x,by:"p"}))}>Project</CxSeg><CxSeg small on={s.by==="t"} onClick={()=>setS(x=>({...x,by:"t"}))}>Type</CxSeg></div>
+  <div style={{display:"flex",flexWrap:"wrap",gap:21,marginTop:22,alignItems:"flex-start"}}>
+    <section aria-label="Calendar" style={{flex:"999 1 480px",minWidth:0}}>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:7,marginBottom:9}}>
+        <div style={{display:"flex",alignItems:"center",gap:4}}><h2 className="cx-h2" style={{marginRight:4}}>{label(s.month)} {s.month.slice(0,4)}</h2><button className="cx-arrow" aria-label="Previous month" onClick={()=>toMonth(cxAddMonth(s.month,-1))}>‹</button><button className="cx-arrow" aria-label="Next month" disabled={s.month>=td.slice(0,7)} onClick={()=>toMonth(cxAddMonth(s.month,1))}>›</button></div>
+        <div style={{display:"flex",alignItems:"center",gap:7,fontSize:12}}><span style={{color:"#6b6b6b"}}>Color By</span><CxSeg small on={s.by==="p"} onClick={()=>setS(x=>({...x,by:"p"}))}>Project</CxSeg><CxSeg small on={s.by==="t"} onClick={()=>setS(x=>({...x,by:"t"}))}>Type</CxSeg></div>
       </div>
-      <div style={{marginBottom:16}}><CxKey type={s.by==="t"}/></div>
-      <div style={{overflowX:"auto"}}><div style={{minWidth:720}}>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:4,color:"#6b6b6b",fontSize:14,paddingBottom:6}}>{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=><span key={d} style={{paddingLeft:7}}>{d}</span>)}</div>
+      <div style={{marginBottom:12}}><CxKey type={s.by==="t"}/></div>
+      <div style={{overflowX:"auto"}}><div style={{minWidth:533}}>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:4,color:"#6b6b6b",fontSize:11.5,paddingBottom:4}}>{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=><span key={d} style={{paddingLeft:5}}>{d}</span>)}</div>
         {rows.map(w=><div key={w} style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:4,marginBottom:4}}>{weekKeys(w).map(k=>{const d=DAY[k]||{w:[],tiles:[],p:[]},inM=k.slice(0,7)===s.month,on=s.kind==="day"&&s.key===k,n=d.p.length>4?3:4;
-          return <button key={k} className="cx-day" aria-label={cxFull(k)} aria-pressed={on} onClick={()=>{if(k<=td)go({kind:"day",key:k,month:k.slice(0,7)});}} style={{minWidth:0,height:150,borderRadius:8,padding:"7px 5px 8px",display:"flex",flexDirection:"column",gap:3,textAlign:"left",overflow:"hidden",opacity:inM?1:0.4,background:on||w===weekOn?"#f7f7f7":"transparent",boxShadow:on||k===td?"inset 0 0 0 2px #000000":"inset 0 0 0 1px #e3e3e3",cursor:k<=td?"pointer":"default"}}>
-            <span style={{fontSize:15,fontWeight:500,lineHeight:"18px",paddingLeft:2,color:k===td?"#000000":"#404040"}}>{cxU(k).getUTCDate()}</span>
-            {d.p.slice(0,n).map(x=><span key={x.pid} style={{display:"block",height:22,lineHeight:"22px",flex:"none",borderRadius:5,padding:"0 6px",fontSize:14,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",background:s.by==="t"?CX_TYPE[CX_TNAME[x.ty]][0]:CX_FILL[x.g],color:s.by==="t"?CX_TYPE[CX_TNAME[x.ty]][1]:CX_INK[x.g]}}>{x.n}</span>)}
-            {d.p.length>n&&<span style={{fontSize:13,color:"#6b6b6b",paddingLeft:4,lineHeight:"16px"}}>{d.p.length-n} more</span>}
-            {d.tiles.length>0&&<span style={{marginTop:"auto",display:"flex",gap:3,padding:"0 2px"}}>{d.tiles.map((g,i)=><span key={i} title={CX_G[g]} style={{flex:"0 1 18px",height:6,borderRadius:2,background:s.by==="t"?"#8a8a8a":CX_DEEP[g]}}/>)}</span>}
+          return <button key={k} className="cx-day" aria-label={cxFull(k)} aria-pressed={on} onClick={()=>{if(k<=td)go({kind:"day",key:k,month:k.slice(0,7)});}} style={{minWidth:0,height:111,borderRadius:6,padding:"5px 4px 6px",display:"flex",flexDirection:"column",gap:3,textAlign:"left",overflow:"hidden",opacity:inM?1:0.4,background:on||w===weekOn?"#f7f7f7":"transparent",boxShadow:on||k===td?"inset 0 0 0 2px #000000":"inset 0 0 0 1px #e3e3e3",cursor:k<=td?"pointer":"default"}}>
+            <span style={{fontSize:12,fontWeight:500,lineHeight:"13px",paddingLeft:2,color:k===td?"#000000":"#404040"}}>{cxU(k).getUTCDate()}</span>
+            {d.p.slice(0,n).map(x=><span key={x.pid} style={{display:"block",height:16,lineHeight:"16px",flex:"none",borderRadius:4,padding:"0 4px",fontSize:11.5,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",background:s.by==="t"?CX_TYPE[CX_TNAME[x.ty]][0]:CX_FILL[x.g],color:s.by==="t"?CX_TYPE[CX_TNAME[x.ty]][1]:CX_INK[x.g]}}>{x.n}</span>)}
+            {d.p.length>n&&<span style={{fontSize:11,color:"#6b6b6b",paddingLeft:4,lineHeight:"12px"}}>{d.p.length-n} more</span>}
+            {d.tiles.length>0&&<span style={{marginTop:"auto",display:"flex",gap:3,padding:"0 2px"}}>{d.tiles.map((g,i)=><span key={i} title={CX_G[g]} style={{flex:"0 1 13px",height:4,borderRadius:2,background:s.by==="t"?"#8a8a8a":CX_DEEP[g]}}/>)}</span>}
           </button>;})}</div>)}
       </div></div>
     </section>
-    <aside aria-label="What I did" style={{flex:"1 1 290px",maxWidth:edit?420:330,minWidth:0,fontSize:16,lineHeight:1.45}}>
-      {s.kind==="month"&&<React.Fragment><div className="cx-h2" style={{marginBottom:14}}>{label(s.month)}</div>
-        {rows.filter(w=>w<=td&&(rec(w)||itemsOf(w).length)).map(w=><button key={w} className="cx-row" onClick={()=>go({kind:"week",key:w})} style={{width:"100%",textAlign:"left",padding:"13px 0",borderTop:line}}><Tag>{cxRange(w)}</Tag><span style={{display:"block",fontSize:17,lineHeight:1.4,fontWeight:500}}>{(rec(w)&&rec(w).headline)||"No headline yet"}</span></button>)}
+    <aside aria-label="What I did" style={{flex:"1 1 230px",maxWidth:edit?340:300,minWidth:0,fontSize:13,lineHeight:1.45}}>
+      {s.kind==="month"&&<React.Fragment><div className="cx-h2" style={{marginBottom:10}}>{label(s.month)}</div>
+        {rows.filter(w=>w<=td&&(rec(w)||itemsOf(w).length)).map(w=><button key={w} className="cx-row" onClick={()=>go({kind:"week",key:w})} style={{width:"100%",textAlign:"left",padding:"10px 0",borderTop:line}}><Tag>{cxRange(w)}</Tag><span style={{display:"block",fontSize:13,lineHeight:1.4,fontWeight:500}}>{(rec(w)&&rec(w).headline)||"No headline yet"}</span></button>)}
       </React.Fragment>}
       {s.kind==="week"&&!edit&&<React.Fragment>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><button style={back} onClick={()=>go({kind:"month",key:s.month})}>‹ {label(s.month)}</button>{saveWeek&&<button style={back} onClick={startEdit}>Edit</button>}</div>
         <div className="cx-h2">{cxRange(s.key)}</div>
-        <p style={{margin:"10px 0 18px",fontSize:19,lineHeight:1.4,color:"#404040"}}>{rec(s.key)&&rec(s.key).headline}</p>
+        <p style={{margin:"7px 0 13px",fontSize:13.5,lineHeight:1.4,color:"#404040"}}>{rec(s.key)&&rec(s.key).headline}</p>
         {itemsOf(s.key).map((it,i)=>{const g=cxGroup(it.p),same=it.s.length<2&&it.s[0]&&it.s[0].t===it.t,op=s.open===i||!it.t;return <div key={i} style={{borderTop:line}}>
-          <button className="cx-row" aria-expanded={op} onClick={()=>setS(x=>({...x,open:x.open===i?-1:i}))} style={{width:"100%",textAlign:"left",padding:"13px 0"}}><Tag g={g}>{it.p}</Tag>{it.t&&<span style={{display:"block",fontSize:17,lineHeight:1.4,fontWeight:600}}>{it.t}</span>}</button>
+          <button className="cx-row" aria-expanded={op} onClick={()=>setS(x=>({...x,open:x.open===i?-1:i}))} style={{width:"100%",textAlign:"left",padding:"10px 0"}}><Tag g={g}>{it.p}</Tag>{it.t&&<span style={{display:"block",fontSize:13,lineHeight:1.4,fontWeight:600}}>{it.t}</span>}</button>
           {op&&!same&&it.s.map((x,j)=><Step key={j} d={x.d} t={x.t}/>)}</div>;})}
-        {itemsOf(s.key).length===0&&<div style={{borderTop:line,padding:"14px 0",color:"#6b6b6b"}}>Nothing logged this week yet</div>}
+        {itemsOf(s.key).length===0&&<div style={{borderTop:line,padding:"10px 0",color:"#6b6b6b"}}>Nothing logged this week yet</div>}
       </React.Fragment>}
       {edit&&<div>
-        <div className="cx-h2" style={{marginBottom:10}}>{cxRange(edit.week)}</div>
+        <div className="cx-h2" style={{marginBottom:7}}>{cxRange(edit.week)}</div>
         <textarea className="cx-in" rows={2} value={edit.headline} placeholder="The week in one line" aria-label="Headline" onChange={e=>setEdit({...edit,headline:e.target.value})}/>
-        {edit.items.map((it,i)=><div key={i} style={{borderTop:line,marginTop:14,paddingTop:12,display:"grid",gap:6}}>
+        {edit.items.map((it,i)=><div key={i} style={{borderTop:line,marginTop:10,paddingTop:9,display:"grid",gap:4}}>
           <select className="cx-in" aria-label="Project" value={it.p} onChange={e=>ei(i,{p:e.target.value})}>{CX_G.map(g=><option key={g}>{g}</option>)}</select>
           <textarea className="cx-in" rows={2} style={{fontWeight:600}} value={it.t} placeholder="What you accomplished" aria-label="Accomplishment" onChange={e=>ei(i,{t:e.target.value})}/>
-          {it.s.map((x,k)=><div key={k} style={{display:"flex",gap:6}}><select className="cx-in" aria-label="Day" style={{width:74,flex:"none",padding:"0 4px"}} value={x.d} onChange={e=>es(i,k,{d:e.target.value})}>{weekKeys(edit.week).map(d=><option key={d} value={d}>{cxDay3(d)}</option>)}</select><textarea className="cx-in" rows={2} value={x.t} aria-label="Step" onChange={e=>es(i,k,{t:e.target.value})}/></div>)}
-          <div style={{display:"flex",gap:16}}><button style={back} onClick={()=>ei(i,{s:[...it.s,{d:edit.week,t:""}]})}>+ Step</button><button style={back} onClick={()=>setEdit({...edit,items:edit.items.filter((_,j)=>j!==i)})}>Remove</button></div></div>)}
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderTop:line,marginTop:14,paddingTop:14}}><button style={back} onClick={()=>setEdit({...edit,items:[...edit.items,{p:"BeeOrder",t:"",s:[]}]})}>+ Accomplishment</button><span style={{display:"flex",gap:14}}><button style={back} onClick={()=>setEdit(null)}>Cancel</button><CxSeg on onClick={saveEdit}>Save</CxSeg></span></div>
+          {it.s.map((x,k)=><div key={k} style={{display:"flex",gap:4}}><select className="cx-in" aria-label="Day" style={{width:55,flex:"none",padding:"0 4px"}} value={x.d} onChange={e=>es(i,k,{d:e.target.value})}>{weekKeys(edit.week).map(d=><option key={d} value={d}>{cxDay3(d)}</option>)}</select><textarea className="cx-in" rows={2} value={x.t} aria-label="Step" onChange={e=>es(i,k,{t:e.target.value})}/></div>)}
+          <div style={{display:"flex",gap:12}}><button style={back} onClick={()=>ei(i,{s:[...it.s,{d:edit.week,t:""}]})}>+ Step</button><button style={back} onClick={()=>setEdit({...edit,items:edit.items.filter((_,j)=>j!==i)})}>Remove</button></div></div>)}
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderTop:line,marginTop:10,paddingTop:10}}><button style={back} onClick={()=>setEdit({...edit,items:[...edit.items,{p:"BeeOrder",t:"",s:[]}]})}>+ Accomplishment</button><span style={{display:"flex",gap:10}}><button style={back} onClick={()=>setEdit(null)}>Cancel</button><CxSeg on onClick={saveEdit}>Save</CxSeg></span></div>
       </div>}
       {s.kind==="day"&&<React.Fragment>
         <button style={back} onClick={()=>go({kind:"week",key:cxMon(s.key)})}>‹ {cxRange(cxMon(s.key))}</button>
-        <div className="cx-h2" style={{marginBottom:14}}>{cxFull(s.key)}</div>
-        {dayWork.map((x,i)=><div key={i} style={{borderTop:line,padding:"13px 0"}}><Tag g={cxGroup(x.p)}>{x.p}</Tag><span style={{display:"block",fontSize:17,lineHeight:1.4,fontWeight:500}}>{x.t}</span></div>)}
-        {sel.p.map(x=><button key={x.pid} className="cx-row" onClick={()=>openInteraction(x.id)} style={{width:"100%",textAlign:"left",padding:"11px 0",borderTop:line,display:"flex",alignItems:"center",gap:8}}><CxSq g={x.g}/><span style={{flex:1,fontSize:17}}>{x.n}</span><span style={{fontSize:15,color:"#6b6b6b"}}>{CX_TNAME[x.ty]}</span></button>)}
-        {dayWork.length+sel.p.length===0&&<div style={{borderTop:line,padding:"14px 0",color:"#6b6b6b"}}>Nothing logged this day</div>}
-        <div style={{borderTop:line,paddingTop:14,display:"grid",gap:6}}><input className="cx-in" value={add.t} placeholder="Add what you did" aria-label="Add what you did" onChange={e=>setAdd({...add,t:e.target.value})} onKeyDown={e=>{if(e.key==="Enter")addWork();}}/>{add.t.trim()&&<div style={{display:"flex",gap:6}}><select className="cx-in" aria-label="Project" value={add.g} onChange={e=>setAdd({...add,g:Number(e.target.value)})}>{CX_G.map((g,i)=><option key={g} value={i}>{g}</option>)}</select><CxSeg on onClick={addWork}>Add</CxSeg></div>}</div>
+        <div className="cx-h2" style={{marginBottom:10}}>{cxFull(s.key)}</div>
+        {dayWork.map((x,i)=><div key={i} style={{borderTop:line,padding:"10px 0"}}><Tag g={cxGroup(x.p)}>{x.p}</Tag><span style={{display:"block",fontSize:13,lineHeight:1.4,fontWeight:500}}>{x.t}</span></div>)}
+        {sel.p.map(x=><button key={x.pid} className="cx-row" onClick={()=>openInteraction(x.id)} style={{width:"100%",textAlign:"left",padding:"8px 0",borderTop:line,display:"flex",alignItems:"center",gap:6}}><CxSq g={x.g}/><span style={{flex:1,fontSize:13}}>{x.n}</span><span style={{fontSize:12,color:"#6b6b6b"}}>{CX_TNAME[x.ty]}</span></button>)}
+        {dayWork.length+sel.p.length===0&&<div style={{borderTop:line,padding:"10px 0",color:"#6b6b6b"}}>Nothing logged this day</div>}
+        <div style={{borderTop:line,paddingTop:10,display:"grid",gap:4}}><input className="cx-in" value={add.t} placeholder="Add what you did" aria-label="Add what you did" onChange={e=>setAdd({...add,t:e.target.value})} onKeyDown={e=>{if(e.key==="Enter")addWork();}}/>{add.t.trim()&&<div style={{display:"flex",gap:4}}><select className="cx-in" aria-label="Project" value={add.g} onChange={e=>setAdd({...add,g:Number(e.target.value)})}>{CX_G.map((g,i)=><option key={g} value={i}>{g}</option>)}</select><CxSeg on onClick={addWork}>Add</CxSeg></div>}</div>
       </React.Fragment>}
     </aside>
   </div>
@@ -1959,7 +1959,7 @@ class TodoPage extends React.Component{
   place(){if(this.ghost.current&&this.pos)this.ghost.current.style.transform="translate("+this.pos[0]+"px,"+this.pos[1]+"px)";}
   down(t,e){if(e.button||e.pointerType==="touch"||this.state.going[t.id]||e.target.closest("[data-nodrag]"))return;
     const el=e.currentTarget,c=el.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let on=false,last="";this.wasDrag=false;
-    const mv=ev=>{if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;on=true;this.wasDrag=true;this.pos=[c.left,c.top];this.setState({drag:{id:t.id,w:Math.min(c.width,300)}});}
+    const mv=ev=>{if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;on=true;this.wasDrag=true;this.pos=[c.left,c.top];this.setState({drag:{id:t.id,w:Math.min(c.width,260)}});}
       ev.preventDefault();this.pos=[c.left+ev.clientX-sx,c.top+ev.clientY-sy];this.place();
       const hit=[...this.root.current.querySelectorAll("[data-zone]")].find(z=>{const r=z.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<r.right&&ev.clientY>=r.top-40&&ev.clientY<r.bottom;});if(!hit)return;
       const zone=hit.getAttribute("data-zone"),grid=zone[0]==="r";
@@ -1971,7 +1971,7 @@ class TodoPage extends React.Component{
       if(n&&g&&!this.still()){const r=n.getBoundingClientRect();this.pos=[r.left,r.top];g.style.transition="transform .2s cubic-bezier(.2,.8,.3,1)";this.place();this.later(commit,200);}else commit();};
     const no=()=>{off();this.setState({drag:null,over:null});};
     this.stop=off;window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",no);}
-  open(t,e){if(this.wasDrag)return;const r=e.currentTarget.getBoundingClientRect();this.setState({edit:{id:t.id,x:Math.max(12,Math.min(r.left-10,innerWidth-356)),y:Math.max(12,Math.min(r.bottom+8,innerHeight-350))}});}
+  open(t,e){if(this.wasDrag)return;const r=e.currentTarget.getBoundingClientRect();this.setState({edit:{id:t.id,x:Math.max(12,Math.min(r.left-10,innerWidth-316)),y:Math.max(12,Math.min(r.bottom+8,innerHeight-300))}});}
   submit(keep){const t=this.state.draft.trim(),z=this.state.adding;if(!t){this.setState({adding:"",draft:""});return;}if(!z)return;const l=this.sorted();
     this.props.setTasks(ts=>[...ts,{id:"task_"+Date.now(),title:t,doneTitle:"",projectId:"",contactId:"",dueDate:"",priority:"Medium",notes:"",status:"todo",completedAt:"",createdAt:new Date().toISOString(),order:(l.length?l[l.length-1].o:0)+1000,...this.field(z)}]);this.setState({draft:"",adding:keep?z:""});}
   g(t){return Math.max(-1,cxGroup(cxProjName(t.projectId,this.props.projects)));}
@@ -1979,59 +1979,51 @@ class TodoPage extends React.Component{
     const s=this.state,td=today(),projects=this.props.projects,set=o=>this.setState(o);
     const V=t=>{const g0=this.g(t),g=g0<0?5:g0;return{...t,personal:g0<0,g,going:!!s.going[t.id],name:cxProjName(t.projectId,projects)||"Other",late:t.dueDate&&t.dueDate<td,r:cxPr(t.priority)};};
     const base=this.sorted(),all=this.moved_(base).map(V),cal=all.filter(t=>!t.personal);
-    const Tick=(t,m)=><button data-nodrag="1" className="cx-tick" aria-label={"Complete "+t.title} onClick={()=>this.finish(t)} style={{position:"relative",flex:"none",width:30,height:30,margin:m,display:"flex",alignItems:"center",justifyContent:"center"}}>
-      <span className={"cx-ring"+(t.going?" cx-pop":"")} style={{position:"relative",width:18,height:18,borderRadius:"50%",border:"1.5px solid "+(t.going?CX_DEEP[t.g]:"#9a9a9a"),background:t.going?CX_DEEP[t.g]:"#ffffff",display:"flex",alignItems:"center",justifyContent:"center"}}>
-        {t.going&&<React.Fragment><svg aria-hidden="true" width="10" height="9" viewBox="0 0 10 9" fill="none" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path className="cx-draw" d="M1.2 4.8l2.6 2.6L8.8 1.4"/></svg><span aria-hidden="true" className="cx-halo" style={{borderColor:CX_DEEP[t.g]}}/>{[0,4,1,3,2,0].map((c,i)=><span key={i} aria-hidden="true" className="cx-spark" style={{"--a":(20+i*60)+"deg",background:CX_DEEP[c]}}/>)}</React.Fragment>}
+    const Tick=(t,m)=><button data-nodrag="1" className="cx-tick" aria-label={"Complete "+t.title} onClick={()=>this.finish(t)} style={{position:"relative",flex:"none",width:26,height:26,margin:m,display:"flex",alignItems:"center",justifyContent:"center"}}>
+      <span className={"cx-ring"+(t.going?" cx-pop":"")} style={{position:"relative",width:15,height:15,borderRadius:"50%",border:"1.5px solid "+(t.going?CX_DEEP[t.g]:"#9a9a9a"),background:t.going?CX_DEEP[t.g]:"#ffffff",display:"flex",alignItems:"center",justifyContent:"center"}}>
+        {t.going&&<React.Fragment><svg aria-hidden="true" width="8" height="7" viewBox="0 0 10 9" fill="none" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path className="cx-draw" d="M1.2 4.8l2.6 2.6L8.8 1.4"/></svg><span aria-hidden="true" className="cx-halo" style={{borderColor:CX_DEEP[t.g]}}/>{[0,4,1,3,2,0].map((c,i)=><span key={i} aria-hidden="true" className="cx-spark" style={{"--a":(20+i*60)+"deg",background:CX_DEEP[c]}}/>)}</React.Fragment>}
       </span></button>;
     const op=t=>s.drag&&s.drag.id===t.id?0.28:1;
     const inWeek=t=>t.dueDate>=s.week&&t.dueDate<cxPlus(s.week,7);
-    const card=t=><div key={t.id} data-card={t.id} className={t.going?"cx-gone":""} onPointerDown={e=>this.down(t,e)} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"minmax(0,1fr)",marginBottom:6,opacity:op(t)}}><div className="cx-card" style={{minHeight:0,background:"#ffffff",borderRadius:6,padding:"8px 8px 3px 10px",cursor:"grab"}}>
-      <button onClick={e=>this.open(t,e)} style={{display:"block",width:"100%",textAlign:"left",cursor:"inherit",fontSize:14.5,lineHeight:1.34,overflowWrap:"anywhere"}}><span className={t.going?"cx-strike":""}>{t.title}</span></button>
-      <div style={{display:"flex",alignItems:"center",gap:6,marginTop:1,fontSize:12.5,color:"#5c5c5c"}}><CxSq g={t.g} size={8}/><span style={{flex:1,minWidth:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{t.name}</span><span style={{flex:"none",color:t.late?"#8a1c1c":"#5c5c5c"}}>{t.dueDate&&!inWeek(t)?cxDm(t.dueDate):""}</span>{Tick(t,"0 -6px 0 -4px")}</div></div></div>;
-    const rowLine=t=><div key={t.id} data-card={t.id} className={t.going?"cx-gone":""} onPointerDown={e=>this.down(t,e)} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"minmax(0,1fr)",opacity:op(t)}}><div className="cx-row" style={{minHeight:0,borderBottom:"1px solid #ececec",cursor:"grab"}}><div style={{display:"flex",alignItems:"center",gap:8,height:42}}>{Tick(t,"0 0 0 -4px")}<CxSq g={t.g} size={8}/><button onClick={e=>this.open(t,e)} style={{flex:1,minWidth:0,height:42,textAlign:"left",cursor:"inherit",fontSize:16,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span className={t.going?"cx-strike":""}>{t.title}</span></button><span style={{flex:"none",fontSize:14,color:t.late?"#8a1c1c":"#404040"}}>{t.dueDate?cxDm(t.dueDate):""}</span></div></div></div>;
-    const Add=(zone,where)=>s.adding===zone?<input autoFocus className="cx-in" value={s.draft} placeholder="New task" aria-label="New task" onChange={e=>set({draft:e.target.value})} onBlur={()=>this.submit(false)} onKeyDown={e=>{if(e.key==="Enter")this.submit(true);if(e.key==="Escape")set({adding:"",draft:""});}}/>:<button className="cx-plus" aria-label={"Add a task, "+where} onClick={()=>set({adding:zone,draft:""})} style={{width:"100%",height:34,borderRadius:6,color:"#6b6b6b",fontSize:15,textAlign:"left",padding:"0 10px"}}>+ Add</button>;
+    const card=t=><div key={t.id} data-card={t.id} className={t.going?"cx-gone":""} onPointerDown={e=>this.down(t,e)} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"minmax(0,1fr)",marginBottom:4,opacity:op(t)}}><div className="cx-card" style={{minHeight:0,background:"#ffffff",borderRadius:4,padding:"6px 6px 3px 7px",cursor:"grab"}}>
+      <button onClick={e=>this.open(t,e)} style={{display:"block",width:"100%",textAlign:"left",cursor:"inherit",fontSize:12.5,lineHeight:1.34,overflowWrap:"anywhere"}}><span className={t.going?"cx-strike":""}>{t.title}</span></button>
+      <div style={{display:"flex",alignItems:"center",gap:4,marginTop:1,fontSize:11,color:"#5c5c5c"}}><CxSq g={t.g} size={7}/><span style={{flex:1,minWidth:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{t.name}</span><span style={{flex:"none",color:t.late?"#8a1c1c":"#5c5c5c"}}>{t.dueDate&&!inWeek(t)?cxDm(t.dueDate):""}</span>{Tick(t,"0 -6px 0 -4px")}</div></div></div>;
+    const rowLine=t=><div key={t.id} data-card={t.id} className={t.going?"cx-gone":""} onPointerDown={e=>this.down(t,e)} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"minmax(0,1fr)",opacity:op(t)}}><div className="cx-row" style={{minHeight:0,borderBottom:"1px solid #ececec",cursor:"grab"}}><div style={{display:"flex",alignItems:"center",gap:6,height:31}}>{Tick(t,"0 0 0 -4px")}<CxSq g={t.g} size={7}/><button onClick={e=>this.open(t,e)} style={{flex:1,minWidth:0,height:31,textAlign:"left",cursor:"inherit",fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span className={t.going?"cx-strike":""}>{t.title}</span></button><span style={{flex:"none",fontSize:11.5,color:t.late?"#8a1c1c":"#404040"}}>{t.dueDate?cxDm(t.dueDate):""}</span></div></div></div>;
+    const Add=(zone,where)=>s.adding===zone?<input autoFocus className="cx-in" value={s.draft} placeholder="New task" aria-label="New task" onChange={e=>set({draft:e.target.value})} onBlur={()=>this.submit(false)} onKeyDown={e=>{if(e.key==="Enter")this.submit(true);if(e.key==="Escape")set({adding:"",draft:""});}}/>:<button className="cx-plus" aria-label={"Add a task, "+where} onClick={()=>set({adding:zone,draft:""})} style={{width:"100%",height:25,borderRadius:4,color:"#6b6b6b",fontSize:12,textAlign:"left",padding:"0 7px"}}>+ Add</button>;
     const bg=z=>s.over&&s.over.zone===z?"#f1f1f1":"transparent";
     const loose=cal.filter(t=>!t.dueDate||(t.dueDate<td&&!inWeek(t)));
     const weekStart=cxMon(td),fin=this.props.tasks.filter(t=>t.status==="done"&&t.completedAt&&t.completedAt.slice(0,10)>=weekStart).sort((a,b)=>(b.completedAt||"").localeCompare(a.completedAt||"")).map(V);
     const val={t:t=>t.title.toLowerCase(),c:t=>t.g+t.name,r:t=>["High","Medium","Low"].indexOf(t.r),d:t=>t.dueDate||"9999"}[s.sort];
     const list=[...all].sort((a,b)=>{const x=val(a),y=val(b);return(x<y?-1:x>y?1:0)*(s.asc?1:-1)||a.o-b.o;});
     const gt=s.drag&&all.find(t=>t.id===s.drag.id),et=s.edit&&this.props.tasks.find(t=>t.id===s.edit.id);
-    const lab={display:"block",fontSize:14,color:"#6b6b6b",marginTop:12};
+    const lab={display:"block",fontSize:11.5,color:"#6b6b6b",marginTop:9};
     const opts=projects.map(p=>[p.id,p.name==="Syria"?"Business Development":p.name]).sort((a,b)=>a[1].localeCompare(b[1]));
     return <div className="cx-page" ref={this.root}>
-      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:12}}><h1 className="cx-h1">To Do</h1>
-        <button onClick={()=>set({showDone:!s.showDone})} aria-expanded={s.showDone} style={{height:40,fontSize:16,color:"#404040",display:"flex",alignItems:"center",gap:8}}>Done This Week<span key={s.bump} className={s.bump?"cx-bump":""} style={{fontSize:22,fontWeight:500,color:"#000000"}}>{fin.length}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#6b6b6b" strokeWidth="1.8" strokeLinecap="round" style={{transform:s.showDone?"rotate(90deg)":"none"}}><path d="M5 2l5 5-5 5"/></svg></button></div>
-      {s.showDone&&<div style={{marginTop:14,padding:"16px 0 18px",borderTop:"1px solid #e3e3e3",borderBottom:"1px solid #e3e3e3",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:"10px 32px"}}>{fin.map(d=><div key={d.id} style={{display:"flex",gap:10,alignItems:"flex-start"}}><button title="Put back on the list" aria-label={"Put back "+d.title} onClick={()=>this.patch(d.id,{status:"todo",completedAt:""})} style={{padding:"4px 0"}}><svg aria-hidden="true" width="14" height="12" viewBox="0 0 10 9" fill="none" stroke={CX_DEEP[d.g]} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M1.2 4.8l2.6 2.6L8.8 1.4"/></svg></button><div><div>{d.doneTitle||cxPast(d.title)}</div><div style={{fontSize:14,color:"#6b6b6b"}}>{d.name}</div></div></div>)}{fin.length===0&&<span style={{color:"#6b6b6b"}}>Nothing yet this week</span>}</div>}
-      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:12,marginTop:24}}><div role="group" aria-label="View" style={{display:"flex",gap:6}}>{[["week","Week"],["list","List"],["priority","Priority"]].map(([k,l])=><CxSeg key={k} on={s.view===k} onClick={()=>set({view:k,adding:"",over:null})}>{l}</CxSeg>)}</div>
-        {s.view==="week"&&<div style={{display:"flex",alignItems:"center",gap:4}}><button className="cx-plus" onClick={()=>set({week:weekStart})} style={{height:36,borderRadius:7,padding:"0 12px",color:"#404040",fontSize:16}}>This Week</button><button className="cx-arrow" aria-label="Previous week" onClick={()=>set({week:cxPlus(s.week,-7)})}>‹</button><span style={{minWidth:150,textAlign:"center",fontSize:20,fontWeight:500}}>{cxRange(s.week)}</span><button className="cx-arrow" aria-label="Next week" onClick={()=>set({week:cxPlus(s.week,7)})}>›</button></div>}</div>
-      <div style={{margin:"16px 0 14px"}}><CxKey/></div>
-      {s.view==="week"&&<div style={{overflowX:"auto",paddingBottom:4}}><div style={{minWidth:1000,display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr)) minmax(0,1.35fr)",alignItems:"stretch"}}>
-        {Array.from({length:7},(_,i)=>{const k=cxPlus(s.week,i),z="d:"+k;return <section key={k} data-zone={z} aria-label={cxFull(k)} style={{minWidth:0,minHeight:600,padding:"10px 5px",background:bg(z),borderTop:"2px solid "+(k===td?"#000000":"#e3e3e3"),borderRight:"1px solid #e3e3e3"}}><div style={{display:"flex",alignItems:"baseline",gap:6,padding:"0 5px 9px"}}><span style={{fontSize:20,fontWeight:500,color:k<td?"#6b6b6b":"#000000"}}>{cxU(k).getUTCDate()}</span><span style={{fontSize:14,color:"#6b6b6b"}}>{cxDay3(k)}</span></div>{cal.filter(t=>t.dueDate===k).map(card)}{Add(z,cxFull(k))}</section>;})}
-        <section data-zone="d:" aria-label="Not planned yet" style={{minWidth:0,padding:"10px 0 8px 14px",borderTop:"2px solid #e3e3e3",background:bg("d:")}}><div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",padding:"0 5px 9px"}}><span style={{fontSize:17,lineHeight:"29px",fontWeight:500}}>Not Planned Yet</span><span style={{color:"#6b6b6b"}}>{loose.length}</span></div><div style={{maxHeight:640,overflowX:"hidden",overflowY:"auto",scrollbarWidth:"thin",scrollbarColor:"#d4d4d4 transparent",padding:"2px 6px 0 0"}}>{loose.map(card)}{Add("d:","not planned yet")}</div></section>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:9}}><h1 className="cx-h1">To Do</h1>
+        <button onClick={()=>set({showDone:!s.showDone})} aria-expanded={s.showDone} style={{height:30,fontSize:13,color:"#404040",display:"flex",alignItems:"center",gap:6}}>Done This Week<span key={s.bump} className={s.bump?"cx-bump":""} style={{fontSize:15,fontWeight:500,color:"#000000"}}>{fin.length}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#6b6b6b" strokeWidth="1.8" strokeLinecap="round" style={{transform:s.showDone?"rotate(90deg)":"none"}}><path d="M5 2l5 5-5 5"/></svg></button></div>
+      {s.showDone&&<div style={{marginTop:10,padding:"12px 0 13px",borderTop:"1px solid #e3e3e3",borderBottom:"1px solid #e3e3e3",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(222px,1fr))",gap:"7px 24px"}}>{fin.map(d=><div key={d.id} style={{display:"flex",gap:7,alignItems:"flex-start"}}><button title="Put back on the list" aria-label={"Put back "+d.title} onClick={()=>this.patch(d.id,{status:"todo",completedAt:""})} style={{padding:"4px 0"}}><svg aria-hidden="true" width="14" height="12" viewBox="0 0 10 9" fill="none" stroke={CX_DEEP[d.g]} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M1.2 4.8l2.6 2.6L8.8 1.4"/></svg></button><div><div>{d.doneTitle||cxPast(d.title)}</div><div style={{fontSize:11.5,color:"#6b6b6b"}}>{d.name}</div></div></div>)}{fin.length===0&&<span style={{color:"#6b6b6b"}}>Nothing yet this week</span>}</div>}
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:9,marginTop:18}}><div role="group" aria-label="View" style={{display:"flex",gap:4}}>{[["week","Week"],["list","List"],["priority","Priority"]].map(([k,l])=><CxSeg key={k} on={s.view===k} onClick={()=>set({view:k,adding:"",over:null})}>{l}</CxSeg>)}</div>
+        {s.view==="week"&&<div style={{display:"flex",alignItems:"center",gap:4}}><button className="cx-plus" onClick={()=>set({week:weekStart})} style={{height:27,borderRadius:5,padding:"0 9px",color:"#404040",fontSize:13}}>This Week</button><button className="cx-arrow" aria-label="Previous week" onClick={()=>set({week:cxPlus(s.week,-7)})}>‹</button><span style={{minWidth:111,textAlign:"center",fontSize:14,fontWeight:500}}>{cxRange(s.week)}</span><button className="cx-arrow" aria-label="Next week" onClick={()=>set({week:cxPlus(s.week,7)})}>›</button></div>}</div>
+      <div style={{margin:"12px 0 10px"}}><CxKey/></div>
+      {s.view==="week"&&<div style={{overflowX:"auto",paddingBottom:4}}><div style={{minWidth:740,display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr)) minmax(0,1.35fr)",alignItems:"stretch"}}>
+        {Array.from({length:7},(_,i)=>{const k=cxPlus(s.week,i),z="d:"+k;return <section key={k} data-zone={z} aria-label={cxFull(k)} style={{minWidth:0,minHeight:444,padding:"7px 4px",background:bg(z),borderTop:"2px solid "+(k===td?"#000000":"#e3e3e3"),borderRight:"1px solid #e3e3e3"}}><div style={{display:"flex",alignItems:"baseline",gap:4,padding:"0 4px 7px"}}><span style={{fontSize:14,fontWeight:500,color:k<td?"#6b6b6b":"#000000"}}>{cxU(k).getUTCDate()}</span><span style={{fontSize:11.5,color:"#6b6b6b"}}>{cxDay3(k)}</span></div>{cal.filter(t=>t.dueDate===k).map(card)}{Add(z,cxFull(k))}</section>;})}
+        <section data-zone="d:" aria-label="Not planned yet" style={{minWidth:0,padding:"7px 0 6px 10px",borderTop:"2px solid #e3e3e3",background:bg("d:")}}><div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",padding:"0 4px 7px"}}><span style={{fontSize:13,lineHeight:"21px",fontWeight:500}}>Not Planned Yet</span><span style={{color:"#6b6b6b"}}>{loose.length}</span></div><div style={{maxHeight:474,overflowX:"hidden",overflowY:"auto",scrollbarWidth:"thin",scrollbarColor:"#d4d4d4 transparent",padding:"2px 4px 0 0"}}>{loose.map(card)}{Add("d:","not planned yet")}</div></section>
       </div></div>}
-      {s.view==="priority"&&["High","Medium","Low"].map(p=>{const z="r:"+p,l=all.filter(t=>t.r===p);return <section key={p} data-zone={z} aria-label={p+" priority"} style={{display:"flex",flexWrap:"wrap",gap:"8px 20px",borderTop:"1px solid #d4d4d4",padding:"20px 8px 22px 0",minHeight:130,background:bg(z)}}><div style={{width:120,flex:"none",paddingLeft:8}}><h2 className="cx-h2">{p}</h2><span style={{color:"#6b6b6b"}}>{l.length} {l.length===1?"task":"tasks"}</span></div><div style={{flex:"1 1 480px",minWidth:0,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(380px,1fr))",gap:"0 36px",alignContent:"start"}}>{l.map(rowLine)}<div>{Add(z,p+" priority")}</div></div></section>;})}
-      {s.view==="list"&&<div style={{overflowX:"auto"}}><div style={{minWidth:740}}><div style={{display:"flex",alignItems:"center",gap:12,height:40}}><span style={{width:30,flex:"none"}}/>{[["t","Task","1 1 0"],["c","Project","0 0 210px"],["r","Priority","0 0 110px"],["d","Day","0 0 110px"]].map(([k,n,f])=><button key={k} aria-label={"Sort by "+n} onClick={()=>set({sort:k,asc:s.sort===k?!s.asc:true})} style={{flex:f,minWidth:0,height:36,textAlign:"left",fontSize:15,color:s.sort===k?"#000000":"#6b6b6b",fontWeight:s.sort===k?500:400}}>{n} {s.sort===k?(s.asc?"↑":"↓"):""}</button>)}</div>
-        {list.map(t=><div key={t.id} className={t.going?"cx-gone":""} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"minmax(0,1fr)"}}><div className="cx-row" style={{minHeight:0,borderTop:"1px solid #e3e3e3"}}><div style={{display:"flex",alignItems:"center",gap:12,height:44}}>{Tick(t,"0")}<button onClick={e=>this.open(t,e)} style={{flex:"1 1 0",minWidth:0,height:44,textAlign:"left",fontSize:17,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span className={t.going?"cx-strike":""}>{t.title}</span></button><span style={{flex:"0 0 210px",display:"flex",alignItems:"center",gap:7,fontSize:15,color:"#404040"}}><CxSq g={t.g}/>{t.name}</span><span style={{flex:"0 0 110px",fontSize:15,color:"#404040"}}>{t.r}</span><span style={{flex:"0 0 110px",fontSize:15,color:t.late?"#8a1c1c":"#404040"}}>{t.dueDate?cxDm(t.dueDate):""}</span></div></div></div>)}
-        <div style={{borderTop:"1px solid #e3e3e3",padding:"5px 0 0 32px",maxWidth:520}}>{Add("l:","to the list")}</div></div></div>}
-      <div style={{marginTop:34}}><button onClick={this.props.openBoard} style={{fontSize:14,color:"#6b6b6b"}}>Projects and Time Log</button></div>
-      {gt&&<div ref={this.ghost} aria-hidden="true" style={{position:"fixed",left:0,top:0,zIndex:300,width:s.drag.w,pointerEvents:"none"}}><div style={{background:"#ffffff",borderRadius:6,padding:"9px 10px 10px",boxShadow:"0 0 0 1px #c8c8c8,0 12px 28px rgba(0,0,0,.2)",transform:"rotate(1.5deg)"}}><div style={{fontSize:14.5,lineHeight:1.34}}>{gt.title}</div><div style={{marginTop:6,fontSize:12.5,color:"#5c5c5c",display:"flex",alignItems:"center",gap:6}}><CxSq g={gt.g} size={8}/>{gt.name}</div></div></div>}
-      {et&&<React.Fragment><div onClick={()=>set({edit:null})} style={{position:"fixed",inset:0,zIndex:310,background:"rgba(0,0,0,.18)"}}/><div role="dialog" aria-label="Edit task" className="cx-toast" onKeyDown={e=>{if(e.key==="Escape"||(e.key==="Enter"&&e.target.tagName==="INPUT"))set({edit:null});}} style={{position:"fixed",zIndex:311,left:s.edit.x,top:s.edit.y,width:340,maxHeight:"calc(100vh - 24px)",overflowY:"auto",background:"#ffffff",borderRadius:10,boxShadow:"0 16px 44px rgba(0,0,0,.26)",padding:18}}>
+      {s.view==="priority"&&["High","Medium","Low"].map(p=>{const z="r:"+p,l=all.filter(t=>t.r===p);return <section key={p} data-zone={z} aria-label={p+" priority"} style={{display:"flex",flexWrap:"wrap",gap:"6px 15px",borderTop:"1px solid #d4d4d4",padding:"15px 6px 16px 0",minHeight:96,background:bg(z)}}><div style={{width:89,flex:"none",paddingLeft:6}}><h2 className="cx-h2">{p}</h2><span style={{color:"#6b6b6b"}}>{l.length} {l.length===1?"task":"tasks"}</span></div><div style={{flex:"1 1 355px",minWidth:0,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(340px,1fr))",gap:"0 28px",alignContent:"start"}}>{l.map(rowLine)}<div>{Add(z,p+" priority")}</div></div></section>;})}
+      {s.view==="list"&&<div style={{overflowX:"auto"}}><div style={{minWidth:548}}><div style={{display:"flex",alignItems:"center",gap:9,height:30}}><span style={{width:22,flex:"none"}}/>{[["t","Task","1 1 0"],["c","Project","0 0 155px"],["r","Priority","0 0 81px"],["d","Day","0 0 81px"]].map(([k,n,f])=><button key={k} aria-label={"Sort by "+n} onClick={()=>set({sort:k,asc:s.sort===k?!s.asc:true})} style={{flex:f,minWidth:0,height:27,textAlign:"left",fontSize:12,color:s.sort===k?"#000000":"#6b6b6b",fontWeight:s.sort===k?500:400}}>{n} {s.sort===k?(s.asc?"↑":"↓"):""}</button>)}</div>
+        {list.map(t=><div key={t.id} className={t.going?"cx-gone":""} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"minmax(0,1fr)"}}><div className="cx-row" style={{minHeight:0,borderTop:"1px solid #e3e3e3"}}><div style={{display:"flex",alignItems:"center",gap:9,height:33}}>{Tick(t,"0")}<button onClick={e=>this.open(t,e)} style={{flex:"1 1 0",minWidth:0,height:33,textAlign:"left",fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span className={t.going?"cx-strike":""}>{t.title}</span></button><span style={{flex:"0 0 155px",display:"flex",alignItems:"center",gap:5,fontSize:12,color:"#404040"}}><CxSq g={t.g}/>{t.name}</span><span style={{flex:"0 0 81px",fontSize:12,color:"#404040"}}>{t.r}</span><span style={{flex:"0 0 81px",fontSize:12,color:t.late?"#8a1c1c":"#404040"}}>{t.dueDate?cxDm(t.dueDate):""}</span></div></div></div>)}
+        <div style={{borderTop:"1px solid #e3e3e3",padding:"4px 0 0 24px",maxWidth:385}}>{Add("l:","to the list")}</div></div></div>}
+      <div style={{marginTop:25}}><button onClick={this.props.openBoard} style={{fontSize:11.5,color:"#6b6b6b"}}>Projects and Time Log</button></div>
+      {gt&&<div ref={this.ghost} aria-hidden="true" style={{position:"fixed",left:0,top:0,zIndex:300,width:s.drag.w,pointerEvents:"none"}}><div style={{background:"#ffffff",borderRadius:4,padding:"7px 7px 7px",boxShadow:"0 0 0 1px #c8c8c8,0 12px 28px rgba(0,0,0,.2)",transform:"rotate(1.5deg)"}}><div style={{fontSize:12.5,lineHeight:1.34}}>{gt.title}</div><div style={{marginTop:4,fontSize:11,color:"#5c5c5c",display:"flex",alignItems:"center",gap:4}}><CxSq g={gt.g} size={7}/>{gt.name}</div></div></div>}
+      {et&&<React.Fragment><div onClick={()=>set({edit:null})} style={{position:"fixed",inset:0,zIndex:310,background:"rgba(0,0,0,.18)"}}/><div role="dialog" aria-label="Edit task" className="cx-toast" onKeyDown={e=>{if(e.key==="Escape"||(e.key==="Enter"&&e.target.tagName==="INPUT"))set({edit:null});}} style={{position:"fixed",zIndex:311,left:s.edit.x,top:s.edit.y,width:300,maxHeight:"calc(100vh - 24px)",overflowY:"auto",background:"#ffffff",borderRadius:7,boxShadow:"0 16px 44px rgba(0,0,0,.26)",padding:13}}>
         <label style={{...lab,marginTop:0}}>Task<input className="cx-in" style={{marginTop:4}} value={et.title} onChange={e=>this.patch(et.id,{title:e.target.value,doneTitle:""})}/></label>
         <label style={lab}>Project<select className="cx-in" style={{marginTop:4}} value={et.projectId||""} onChange={e=>this.patch(et.id,{projectId:e.target.value})}><option value="">Other</option>{opts.map(([id,n])=><option key={id} value={id}>{n}</option>)}</select></label>
-        <div style={{display:"flex",gap:10}}><label style={{...lab,flex:1,minWidth:0}}>Priority<select className="cx-in" style={{marginTop:4}} value={cxPr(et.priority)} onChange={e=>this.patch(et.id,{priority:e.target.value})}><option>High</option><option>Medium</option><option>Low</option></select></label><label style={{...lab,flex:1.3,minWidth:0}}>Day<input className="cx-in" style={{marginTop:4}} type="date" value={et.dueDate||""} onChange={e=>this.patch(et.id,{dueDate:e.target.value})}/></label></div>
-        {et.notes&&<div style={{...lab,whiteSpace:"pre-wrap",maxHeight:110,overflowY:"auto",color:"#404040",lineHeight:1.45}}>{et.notes}</div>}
-        <div style={{display:"flex",justifyContent:"space-between",marginTop:16}}><button onClick={()=>{set({edit:null});this.props.deleteTask(et.id);this.say("Deleted",{row:et});}} style={{height:40,color:"#6b6b6b",fontSize:16}}>Delete</button><CxSeg on onClick={()=>set({edit:null})}>Save</CxSeg></div></div></React.Fragment>}
-      {s.toast&&<div role="status" className="cx-toast" style={{position:"fixed",right:28,bottom:24,zIndex:305,display:"flex",alignItems:"center",gap:8,background:"#000000",color:"#ffffff",borderRadius:8,padding:"2px 6px 2px 18px"}}><span>{s.toast}</span>{s.back&&<button onClick={()=>this.undo()} style={{height:44,padding:"0 12px",fontWeight:500,color:"#ffffff",fontSize:16,textDecoration:"underline",textUnderlineOffset:3}}>Undo</button>}</div>}
+        <div style={{display:"flex",gap:7}}><label style={{...lab,flex:1,minWidth:0}}>Priority<select className="cx-in" style={{marginTop:4}} value={cxPr(et.priority)} onChange={e=>this.patch(et.id,{priority:e.target.value})}><option>High</option><option>Medium</option><option>Low</option></select></label><label style={{...lab,flex:1.3,minWidth:0}}>Day<input className="cx-in" style={{marginTop:4}} type="date" value={et.dueDate||""} onChange={e=>this.patch(et.id,{dueDate:e.target.value})}/></label></div>
+        {et.notes&&<div style={{...lab,whiteSpace:"pre-wrap",maxHeight:81,overflowY:"auto",color:"#404040",lineHeight:1.45}}>{et.notes}</div>}
+        <div style={{display:"flex",justifyContent:"space-between",marginTop:12}}><button onClick={()=>{set({edit:null});this.props.deleteTask(et.id);this.say("Deleted",{row:et});}} style={{height:30,color:"#6b6b6b",fontSize:13}}>Delete</button><CxSeg on onClick={()=>set({edit:null})}>Save</CxSeg></div></div></React.Fragment>}
+      {s.toast&&<div role="status" className="cx-toast" style={{position:"fixed",right:21,bottom:18,zIndex:305,display:"flex",alignItems:"center",gap:6,background:"#000000",color:"#ffffff",borderRadius:6,padding:"2px 4px 2px 13px"}}><span>{s.toast}</span>{s.back&&<button onClick={()=>this.undo()} style={{height:33,padding:"0 9px",fontWeight:500,color:"#ffffff",fontSize:13,textDecoration:"underline",textUnderlineOffset:3}}>Undo</button>}</div>}
     </div>;
   }
-}
-/* Search in the top bar: people first, then a jump into Interactions */
-function TopSearch({contacts,onPerson,onInteractions}){
-const [q,setQ]=useState("");const [on,setOn]=useState(false);const l=q.trim().toLowerCase();
-const hits=l?contacts.filter(c=>c.name.toLowerCase().includes(l)||(c.company||"").toLowerCase().includes(l)).slice(0,7):[];
-const pick=f=>{setQ("");setOn(false);f();};
-return <div style={{position:"relative",flex:"0 1 420px"}}><input value={q} placeholder="Search" aria-label="Search" onFocus={()=>setOn(true)} onBlur={()=>setTimeout(()=>setOn(false),180)} onChange={e=>{setQ(e.target.value);setOn(true);}} onKeyDown={e=>{if(e.key==="Enter"&&l)pick(()=>hits.length?onPerson(hits[0]):onInteractions(q.trim()));if(e.key==="Escape")setQ("");}} style={{height:36,background:"#000000",border:"1px solid #333333",borderRadius:8,color:"#ffffff",padding:"0 16px",fontSize:15}}/>
-  {on&&l&&<div style={{position:"absolute",left:0,right:0,top:42,zIndex:150,background:"#ffffff",borderRadius:8,boxShadow:"0 12px 34px rgba(0,0,0,.3)",overflow:"hidden",padding:"6px 0"}}>{hits.map(c=><button key={c.id} className="cx-menu" onMouseDown={()=>pick(()=>onPerson(c))}><span>{c.name}</span><span style={{color:"#6b6b6b",fontSize:14,overflow:"hidden",textOverflow:"ellipsis"}}>{c.company}</span></button>)}<button className="cx-menu" onMouseDown={()=>pick(()=>onInteractions(q.trim()))}><span>Interactions with “{q.trim()}”</span></button></div>}</div>;
 }
 const MobShell=({children})=><div className="mob-app" style={{justifyContent:"center",padding:"0 28px"}}><div style={{width:"100%",maxWidth:400}}>{children}</div></div>;
 function App(){
@@ -2585,16 +2577,15 @@ return(
 <div className="desk-app" style={{minHeight:"100vh",display:"flex",flexDirection:"column",background:"#000000"}}>
 {showCapture&&<CaptureSheet onClose={()=>setShowCapture(false)} contacts={contacts} projects={projects} runCapture={runCapture} onSave={saveCaptured}/>}
 <header className="cx-top">
-<button onClick={()=>goTab("dashboard")} style={{width:172,flex:"none",textAlign:"left",fontSize:21,fontWeight:600,letterSpacing:"-0.01em",color:"#ffffff"}}>Collective</button>
-<TopSearch contacts={contacts} onPerson={c=>{goTab("contacts");setSelected(c);}} onInteractions={q=>{goTab("interactions");setIntFilterProject("");setIntFilter(q);}}/>
+<button onClick={()=>goTab("dashboard")} style={{width:118,flex:"none",textAlign:"left",fontSize:17,fontWeight:600,letterSpacing:"-0.01em",color:"#ffffff"}}>Collective</button>
 <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:6,flex:"none"}}>
 {timer.running&&<button onClick={stopProjectTimer} title="Click to stop timer" className="cx-ghost" style={{color:"#f87171",fontVariantNumeric:"tabular-nums"}}>{fmtTimer(timerDisplay)}</button>}
 <button className="cx-ghost" onClick={syncToSupabase} disabled={!sbUrl||syncing}>{syncing?"Syncing…":"Sync"}</button>
 <button className="cx-ghost" onClick={()=>{setSbUrlInput(sbUrl);setSbKeyInput(sbKey);setShowSettings(true);}}>Settings</button>
 <div style={{position:"relative"}}>
-<button onClick={()=>setAddMenu(o=>!o)} aria-expanded={addMenu} style={{height:36,padding:"0 20px",borderRadius:7,background:"#ffffff",color:"#000000",fontSize:16,fontWeight:500}}>Add</button>
+<button onClick={()=>setAddMenu(o=>!o)} aria-expanded={addMenu} style={{height:28,padding:"0 14px",borderRadius:5,background:"#ffffff",color:"#000000",fontSize:12.5,fontWeight:500}}>Add</button>
 {addMenu&&<div onClick={()=>setAddMenu(false)} style={{position:"fixed",inset:0,zIndex:148}}/>}
-<div style={{display:addMenu?"block":"none",position:"absolute",right:0,top:44,zIndex:149,width:220,background:"#ffffff",borderRadius:8,boxShadow:"0 12px 34px rgba(0,0,0,.3)",padding:"6px 0",overflow:"hidden"}}>
+<div style={{display:addMenu?"block":"none",position:"absolute",right:0,top:34,zIndex:149,width:170,background:"#ffffff",borderRadius:8,boxShadow:"0 12px 34px rgba(0,0,0,.3)",padding:"6px 0",overflow:"hidden"}}>
 <button className="cx-menu" onClick={()=>{setAddMenu(false);setShowAddInteraction(true);}}>Interaction</button>
 <button className="cx-menu" onClick={()=>{setAddMenu(false);setShowAddContact(true);}}>Contact</button>
 <button className="cx-menu" onClick={()=>{setAddMenu(false);setShowCapture(true);}} title="Photo of notes, voicenote, or pasted text">Capture</button>
@@ -2612,7 +2603,7 @@ return(
 <main style={{flex:1,minWidth:0,background:tab==="worklog"||(tab==="projects"&&!todoBoard)?"#ffffff":"#000000"}}>
 {tab==="worklog"&&<WorkLogPage workLog={workLog} interactions={interactions} contacts={contacts} projects={projects} workWeeks={workWeeks} saveWeek={workWeeks?saveWeek:null} addWorkLog={addWorkLog} jump={wlJump} openInteraction={id=>{goTab("interactions");setIntFilter("");setIntFilterProject("");setHighlightIntId(id);}}/>}
 {tab==="projects"&&!todoBoard&&<TodoPage tasks={tasks} setTasks={setTasks} projects={projects} deleteTask={deleteTaskRow} openBoard={()=>setTodoBoard(true)}/>}
-{tab!=="worklog"&&(tab!=="projects"||todoBoard)&&<div style={{padding:"20px 24px 40px",maxWidth:["projects","deals"].includes(tab)?1448:1048,width:"100%",margin:"0 auto"}}>
+{tab!=="worklog"&&(tab!=="projects"||todoBoard)&&<div style={{padding:"14px 18px 36px",maxWidth:["projects","deals"].includes(tab)?1448:1048,width:"100%",margin:"0 auto"}}>
 {(todoBoard||selected)&&(<button onClick={()=>todoBoard?setTodoBoard(false):goBack()} style={{marginBottom:12,padding:"4px 14px",borderRadius:0,background:"rgba(255,255,255,0.1)",border:"none",color:"rgba(255,255,255,0.8)",fontSize:13,cursor:"pointer"}}>← Back</button>)}
 {/* MORNING BRIEF */}
 {tab==="brief"&&!selected&&<BriefView briefs={briefs} onRefresh={()=>loadBriefs(sbUrl,sbKey)}/>}
