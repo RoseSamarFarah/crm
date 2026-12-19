@@ -211,6 +211,13 @@ html,body{overflow-x:hidden;}
 .cfilter input{flex:1 1 100%!important;min-width:0!important;}
 .cfilter select{flex:1 1 0!important;width:auto!important;min-width:0!important;}
 .cfilter input,.cfilter select{height:40px;padding:0 12px;border:0;}
+.wl-chart{margin-left:-20px;margin-right:-20px;padding:0 14px;scrollbar-width:none;}
+.wl-chart::-webkit-scrollbar{display:none;}
+.wl-fs{flex-wrap:nowrap!important;overflow-x:auto;gap:14px!important;margin:14px -20px 12px!important;padding:0 20px;scrollbar-width:none;}
+.wl-fs::-webkit-scrollbar{display:none;}
+.cx-page button.wl-f{flex:none;height:auto!important;padding:2px 0!important;background:none!important;color:#777777!important;font-size:11px!important;font-weight:400!important;}
+.cx-page button.wl-f[aria-pressed="true"]{color:#000000!important;font-weight:600!important;box-shadow:inset 0 -1px 0 #000000;}
+.cx-page button.wl-f span{box-shadow:none!important;}
 .bfs{border-top:0;padding-top:4px;}
 .bfs>.sh{color:#999999;font-weight:500;font-size:11px;padding:6px 0 4px;}
 .bfi{padding-bottom:0;}
@@ -1953,13 +1960,13 @@ const EditWeek=()=><div style={{maxWidth:688}}>
 </div>;
 return <div className="cx-page">
   <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><h1 className="cx-h1">Work Log</h1>{(winStart>oldest||winEnd<tw)&&<div style={{display:"flex",gap:3}}><button className="cx-arrow" aria-label="Earlier weeks" disabled={winStart<=oldest} onClick={()=>setS(x=>({...x,end:cxPlus(x.end,-35)}))}>‹</button><button className="cx-arrow" aria-label="Later weeks" disabled={winEnd>=tw} onClick={()=>setS(x=>{const n=cxPlus(x.end,35);return {...x,end:n>tw?tw:n};})}>›</button></div>}</div>
-  <section aria-label="Work per day" style={{marginTop:19,overflowX:"auto"}}><div style={{minWidth:688}}>
+  <section aria-label="Work per day" className="wl-chart" style={{marginTop:19,overflowX:"auto"}}><div style={{minWidth:900}}>
     <div style={{display:"flex"}}>{months.map(m=><button key={m.m} className="cx-day" onClick={()=>{const x=allWeeks.find(k=>cxPlus(k,3).slice(0,7)===m.m);if(x)pickWeek(x);}} style={{flex:m.n+" 1 0",minWidth:0,height:32,borderRadius:6,padding:"0 8px",textAlign:"left",fontSize:13,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",background:s.month===m.m?"#efefef":"transparent",color:s.month===m.m?"#000000":"#6b6b6b"}}>{m.n>5?label(m.m):""}</button>)}</div>
-    <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>pickWeek(w)} style={{flex:"1 1 0",minWidth:0,borderRadius:8,padding:"10px 6px 6px",display:"flex",flexDirection:"column",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
-      <span style={{display:"flex",gap:2,alignItems:"flex-end",marginTop:"auto"}}>{weekKeys(w).map(k=><span key={k} style={{flex:1,display:"block",minWidth:0}}>{(DAY[k]||{w:[]}).w.map((g,i)=><span key={i} style={{display:"block",height:0,paddingTop:"100%",marginTop:2,background:CX_DEEP[g]}}/>)}</span>)}</span>
+    <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>pickWeek(w)} style={{flex:"1 1 0",minWidth:0,borderRadius:8,padding:"10px 6px 6px",display:"block",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
+      <span style={{display:"flex",gap:2,alignItems:"flex-end",height:maxBar*10}}>{weekKeys(w).map(k=><span key={k} style={{flex:"none",display:"block",width:8}}>{(DAY[k]||{w:[]}).w.map((g,i)=><span key={i} style={{display:"block",width:8,height:8,marginTop:2,background:CX_DEEP[g]}}/>)}</span>)}</span>
       <span style={{display:"block",marginTop:6,fontSize:11,whiteSpace:"nowrap",color:on?"#000000":"#6b6b6b"}}>{cxDm(w)}</span></button>;})}</div>
   </div></section>
-  <div style={{display:"flex",flexWrap:"wrap",gap:6,margin:"24px 0 18px"}}>{[[-1,"Everything"],...CX_G.map((n,i)=>[i,n])].map(([i,n])=><button key={n} aria-pressed={s.f===i} className="cx-seg" onClick={()=>setS(x=>({...x,f:i}))} style={{height:27,borderRadius:7,padding:"0 10px",fontSize:12,fontWeight:500,display:"inline-flex",alignItems:"center",gap:6,background:s.f===i?"#000000":"#efefef",color:s.f===i?"#ffffff":"#404040"}}>{i>=0&&<span aria-hidden="true" style={{width:8,height:8,borderRadius:2,background:CX_DEEP[i],boxShadow:s.f===i?"0 0 0 1.4px #ffffff":"none"}}/>}{n}</button>)}</div>
+  <div className="wl-fs" style={{display:"flex",flexWrap:"wrap",gap:6,margin:"24px 0 18px"}}>{[[-1,"Everything"],...CX_G.map((n,i)=>[i,n])].map(([i,n])=><button key={n} aria-pressed={s.f===i} className="cx-seg wl-f" onClick={()=>setS(x=>({...x,f:i}))} style={{height:27,borderRadius:7,padding:"0 10px",fontSize:12,fontWeight:500,display:"inline-flex",alignItems:"center",gap:6,background:s.f===i?"#000000":"#efefef",color:s.f===i?"#ffffff":"#404040"}}>{i>=0&&<span aria-hidden="true" style={{width:8,height:8,borderRadius:2,background:CX_DEEP[i],boxShadow:s.f===i?"0 0 0 1.4px #ffffff":"none"}}/>}{n}</button>)}</div>
   {allWeeks.filter(x=>shown(x).length||(edit&&edit.week===x)).map(x=><section key={x} id={"cxw-"+x} style={{borderTop:line,padding:"19px 0 11px",scrollMarginTop:10}}>
     {edit&&edit.week===x?EditWeek():<React.Fragment>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><div className="cx-h2">{cxRange(x)}</div>{saveWeek&&<button style={back} onClick={()=>startEdit(x)}>Edit</button>}</div>
