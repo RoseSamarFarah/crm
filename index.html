@@ -222,8 +222,9 @@ html,body{overflow-x:hidden;}
 .bfs>.sh{color:#999999;font-weight:500;font-size:11px;padding:6px 0 4px;}
 .bfi{padding-bottom:0;}
 .bfs>div>.bfi:not(details){border-top:0.5px solid #f0f0ee;padding:10px 0;}
-.td-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:6px;margin:0 -12px;padding:0 12px 8px;-webkit-overflow-scrolling:touch;}
-.td-col{flex:0 0 78vw;scroll-snap-align:center;min-height:calc(100dvh - 230px);}
+.td-grid{display:flex!important;flex-direction:column;overflow:visible!important;gap:12px;}
+.td-col{flex:none;min-height:0!important;padding:12px 12px 8px;}
+.td-col[data-ns]{order:9;}
 .calcell{padding:4px 2px!important;min-height:0!important;}
 .calcell>div{padding-left:2px!important;padding-right:2px!important;}
 button.kpr .n{width:auto!important;flex:1!important;}
@@ -233,6 +234,29 @@ button.kpr .n+span{display:none;}
 .overlay .modal{width:100%!important;max-height:86dvh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);}
 }
 .totop{position:fixed;right:calc(env(safe-area-inset-right,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:24px;height:24px;padding:0;border:0;background:rgba(0,0,0,0.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:300;opacity:0;pointer-events:none;transition:opacity .2s;}.totop.on{opacity:1;pointer-events:auto;}.totop:hover{background:#000;}.totop svg{width:14px;height:14px;flex:none;display:block;}
+.dl-row{display:grid;gap:12px;align-items:center;padding:10px 20px;border-top:1px solid #ececea;font-size:13px;color:#1a1a1a;}
+.dl-head{font-size:11px;color:#8a8a8a;padding-top:8px;padding-bottom:8px;}
+.dl-row .r{text-align:right;}
+.dl-item{cursor:pointer;}.dl-item:hover{background:#f7f7f5;}
+.dl-name{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0;}
+.dl-sq{width:8px;height:8px;flex:none;display:inline-block;}
+.dl-mob{display:none;}.dl-n{font-variant-numeric:tabular-nums;color:#404040;}.dl-m{display:none;}
+.dl-x{color:#bdbdb8;cursor:pointer;font-size:12px;}.dl-x:hover{color:#1a1a1a;}
+.dl-add{width:auto;font-size:13px;padding:6px 10px;background:#ffffff;color:#1a1a1a;border:1px solid #d4d4d0;border-radius:0;}
+.dl-back{background:none;border:0;color:#ffffff;font-size:13px;padding:0;margin:0 0 10px;cursor:pointer;}
+.dl-tlw{overflow-x:auto;padding:8px 20px 18px;}.dl-tl{min-width:520px;}
+.dl-ms{position:absolute;top:0;display:flex;align-items:center;gap:6px;font-size:11px;color:#404040;white-space:nowrap;}
+.dl-ms i{width:7px;height:7px;background:#1a1a1a;display:inline-block;}
+.dl-tlm{display:none;}.dl-tlm-r{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #ececea;font-size:13px;}.dl-tlm-n{flex:1;color:#1a1a1a;}.dl-tlm-d{color:#6b6b6b;font-variant-numeric:tabular-nums;}
+.dl-sh{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;grid-template-areas:"t n a" "s n a";column-gap:16px;row-gap:2px;align-items:center;padding:12px 20px;border-top:1px solid #ececea;cursor:pointer;}
+.dl-sh:hover{background:#f7f7f5;}
+.dl-sh-t{grid-area:t;font-size:13px;font-weight:600;color:#1a1a1a;}
+.dl-sh-s{grid-area:s;font-size:11px;color:#8a8a8a;}
+.dl-sh-n{grid-area:n;font-size:13px;color:#404040;font-variant-numeric:tabular-nums;text-align:right;}
+.dl-sh-a{grid-area:a;font-size:16px;color:#8a8a8a;}
+@media(max-width:700px){.dl-head{display:none;}.dl-item{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"n x" "s s" "i i";row-gap:4px;}
+.dl-item>div:nth-child(1){grid-area:n;}.dl-item>div:nth-child(2){grid-area:s;font-size:11px;color:#8a8a8a;}.dl-item>div:nth-child(3),.dl-item>div:nth-child(4),.dl-item>div:nth-child(5){display:none;}.dl-item>div:nth-child(6){grid-area:x;}.dl-mob{display:inline;}
+.dl-row,.dl-sh{padding-left:16px;padding-right:16px;}.dl-tlw{display:none;}.dl-tlm{display:block;margin-top:10px;}.dl .card>div:first-child,.dl-hd{padding-left:16px!important;padding-right:16px!important;}}
 </style>
 </head>
 <body>
@@ -1582,25 +1606,24 @@ function DealsView({deals,dealCandidates,dealIds,addDeal,removeDeal,dealId,setDe
   useEffect(()=>{try{if(!dealId)return;if(openSheet)sessionStorage.setItem(sheetKey,openSheet);else sessionStorage.removeItem(sheetKey);}catch(e){}},[sheetKey,openSheet,dealId]);
   const [workTitle,setWorkTitle]=useState("");
   if(!dealId){
-    return <div>
-      <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:14}}>
-        <div><div style={{fontSize:10,letterSpacing:"0.09em",textTransform:"uppercase",color:"#ffffff",fontWeight:600}}>Active mandates</div><div style={{fontSize:22,fontWeight:700,color:"#fff",marginTop:2}}>Deals</div></div>
-        {(()=>{const avail=dealCandidates.filter(d=>!(dealIds.includes(d.id)||dealIds.includes(d.name)));return avail.length>0?(<select value="" onChange={e=>{if(e.target.value)addDeal(e.target.value);}} style={{width:"auto",padding:"6px 10px",fontSize:12,background:"#fff"}}><option value="">+ Add a deal…</option>{avail.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select>):null;})()}
-      </div>
-      <div className="card" style={{padding:0,overflow:"hidden"}}>
-        <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1.2fr",padding:"9px 16px",borderBottom:"1px solid #d4d4d0",background:"#f7f7f5",fontSize:10,letterSpacing:"0.06em",textTransform:"uppercase",color:"#8a8a8a",fontWeight:600}}>
-          <div>Deal</div><div style={{textAlign:"right"}}>Interactions</div><div style={{textAlign:"right"}}>People</div><div style={{textAlign:"center"}}>Stage</div><div style={{textAlign:"right"}}>Last activity</div></div>
-        {deals.length===0&&<div style={{padding:"30px",textAlign:"center",color:"#999",fontSize:13}}>No deals yet — tag interactions to a project/deal and they'll appear here.</div>}
+    const avail=dealCandidates.filter(d=>!(dealIds.includes(d.id)||dealIds.includes(d.name)));
+    const G="minmax(0,2fr) 1fr 1fr 1fr 1fr 24px";
+    return <div className="dl">
+      <div className="card" style={{padding:0}}>
+        <div className="dl-hd" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,padding:"16px 20px 12px"}}><div style={{fontSize:14,fontWeight:600,color:"#1a1a1a"}}>Deals</div>
+        {avail.length>0&&<select className="dl-add" value="" onChange={e=>{if(e.target.value)addDeal(e.target.value);}}><option value="">Add Deal</option>{avail.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select>}</div>
+        <div className="dl-row dl-head" style={{gridTemplateColumns:G}}><div>Deal</div><div>Stage</div><div className="r">Interactions</div><div className="r">People</div><div className="r">Last Activity</div><div/></div>
+        {deals.length===0&&<div style={{padding:"24px 20px",color:"#8a8a8a",fontSize:13}}>No deals yet. Tag interactions to a project and add it here.</div>}
         {deals.map(d=>{const st=(dealStore[d.id]||{}).stage||0;return(
-          <div key={d.id} onClick={()=>{setOpenSheet(null);setDealId(d.id);}} style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1.2fr",padding:"11px 16px",borderBottom:"1px solid #eee",cursor:"pointer",alignItems:"center"}} onMouseOver={e=>e.currentTarget.style.background="#f7f7f5"} onMouseOut={e=>e.currentTarget.style.background="#fff"}>
-            <div style={{display:"flex",alignItems:"center",gap:9,fontWeight:600,fontSize:13.5}}><span style={{fontSize:16}}>{d.icon}</span>{d.name}</div>
-            <div style={{textAlign:"right",fontVariantNumeric:"tabular-nums",color:"#555"}}>{d.ints}</div>
-            <div style={{textAlign:"right",fontVariantNumeric:"tabular-nums",color:"#555"}}>{d.people.length}</div>
-            <div style={{textAlign:"center"}}><span style={{fontSize:10,fontWeight:600,padding:"2px 8px",background:"#efefec",color:"#3d3d3d"}}>{DEAL_STAGES[st]}</span></div>
-            <div style={{textAlign:"right",fontSize:11,color:"#999",display:"flex",alignItems:"center",justifyContent:"flex-end",gap:10}}>{d.last?fmtDate(d.last):"—"}<span onClick={e=>{e.stopPropagation();removeDeal(d.id);}} title="Remove from deals" style={{cursor:"pointer",color:"#cbcbcb",fontSize:13}}>✕</span></div>
+          <div key={d.id} className="dl-row dl-item" style={{gridTemplateColumns:G}} onClick={()=>{setOpenSheet(null);setDealId(d.id);}}>
+            <div className="dl-name"><span className="dl-sq" style={{background:cxColor(d.name)}}/>{d.name}</div>
+            <div className="dl-st">{DEAL_STAGES[st]}<span className="dl-mob"> · {d.ints} interactions · {d.people.length} people</span></div>
+            <div className="r dl-n"><span className="dl-m">Interactions </span>{d.ints}</div>
+            <div className="r dl-n"><span className="dl-m">People </span>{d.people.length}</div>
+            <div className="r dl-n">{d.last?fmtDate(d.last):"—"}</div>
+            <div className="r"><span className="dl-x" onClick={e=>{e.stopPropagation();removeDeal(d.id);}} title="Remove from deals">✕</span></div>
           </div>);})}
       </div>
-      <p style={{color:"#ffffff",fontSize:11.5,marginTop:12}}>Deals are built from your interaction tags. Click a deal to see its interactions, people, workstreams and valuation.</p>
     </div>;
   }
   const deal=dealCandidates.find(d=>d.id===dealId);
@@ -1623,10 +1646,8 @@ function DealsView({deals,dealCandidates,dealIds,addDeal,removeDeal,dealId,setDe
 const logCount=new Set([...people.map(c=>c.id),...Object.keys(inv)].filter(id=>!removed.includes(id))).size;const openTasksN=dealTasks.filter(t=>t.status!=="done").length;const _V=computeVal(store,syncedComps);const preMoney=_V.preMoney,postMoney=_V.postMoney;
   const Flag=({label,on,onT})=><button onClick={onT} style={{display:"flex",alignItems:"center",gap:7,padding:"6px 0",background:"none",border:"none",borderBottom:"1px solid #eee",width:"100%",cursor:"pointer",textAlign:"left"}}><span style={{width:17,height:17,border:"1px solid #d4d4d0",display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:10,background:on?"#000000":"#fff",color:"#fff"}}>{on?"✓":""}</span><span style={{fontSize:12.5,fontWeight:on?600:400,color:"#1a1a1a"}}>{label}</span></button>;
   return <div>
-    <button onClick={()=>setDealId(null)} style={{background:"none",border:"none",color:"#ffffff",cursor:"pointer",fontSize:12,padding:0,marginBottom:10}}>← All deals</button>
-    <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginBottom:14,flexWrap:"wrap",gap:10}}>
-      <div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:30}}>{deal.icon}</span><div><div style={{fontSize:24,fontWeight:700,color:"#fff",letterSpacing:"-0.02em"}}>{deal.name}</div><div style={{fontSize:12,color:"#ffffff"}}>{dealInts.length} interactions · {people.length} people</div></div></div>
-    </div>
+    <button className="dl-back" onClick={()=>setDealId(null)}>← All Deals</button>
+    <div className="card dl-hd" style={{padding:"16px 20px",marginBottom:12,display:"flex",alignItems:"baseline",gap:12,flexWrap:"wrap"}}><span className="dl-sq" style={{background:cxColor(deal.name),alignSelf:"center"}}/><span style={{fontSize:14,fontWeight:600,color:"#1a1a1a"}}>{deal.name}</span><span style={{fontSize:13,color:"#6b6b6b"}}>{DEAL_STAGES[stage]} · {dealInts.length} interactions · {people.length} people</span></div>
     {/* deal timeline — merged stage progression + gantt, aligned to a week axis */}
 {deal.name==="BeeOrder"?(()=>{
   const PH=[
@@ -1641,37 +1662,37 @@ const logCount=new Set([...people.map(c=>c.id),...Object.keys(inv)].filter(id=>!
   const tp=pos(TD),showT=tp>=0&&tp<=100;
   const curi=PH.findIndex(p=>TD>=dn(p.s)&&TD<=dn(p.e));
   const qP=pos(dn("2026-09-28")),bidsP=pos(dn("2026-10-23")+1);
-  return <div className="card" style={{padding:0,overflow:"hidden",marginBottom:14}}>
-    <div style={{padding:"11px 16px",borderBottom:"1px solid #eee",display:"flex",alignItems:"baseline",justifyContent:"space-between"}}>
-      <div style={{fontWeight:700,fontSize:13.5,color:"#1a1a1a"}}>Deal Timeline{curi>=0?<span style={{fontWeight:500,color:"#8a8a8a"}}> · {PH[curi].n} in progress</span>:null}</div>
-      <div style={{fontSize:10.5,color:"#999",fontWeight:600}}>Questions due Mon Sep 28 · Bids due Fri Oct 23</div>
-    </div>
-    <div style={{padding:"16px 16px 32px"}}>
-      <div style={{position:"relative",height:13,marginBottom:5}}>
-        {WK.map((w,i)=><span key={i} style={{position:"absolute",left:(i*STEP)+"%",fontSize:9,color:"#a3a3a3",fontWeight:600,transform:i?"translateX(-50%)":"none",whiteSpace:"nowrap"}}>{w}</span>)}
+  const gi=cxGroup(deal.name),DP=gi<0?"#716c65":CX_DEEP[gi],FL=gi<0?"#d9d5ce":CX_FILL[gi],IK=gi<0?"#47433d":CX_INK[gi];
+  const MO=[["Aug","2026-08-01"],["Sep","2026-09-01"],["Oct","2026-10-01"]].map(([m,d])=>[m,Math.max(0,pos(dn(d)))]);
+  const done=TD>dn(PH[PH.length-1].e);
+  return <div className="card" style={{padding:0,marginBottom:12}}>
+    <div className="dl-hd" style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:12,flexWrap:"wrap",padding:"16px 20px 4px"}}><div style={{fontSize:14,fontWeight:600,color:"#1a1a1a"}}>Deal Timeline</div><div style={{fontSize:13,color:"#6b6b6b"}}>{curi>=0?PH[curi].n+" in progress":done?"Bids closed Oct 23":"Starts Aug 7"}</div></div>
+    <div className="dl-tlw"><div className="dl-tl">
+      <div style={{position:"relative",height:18}}>{MO.map(([m,l])=><span key={m} style={{position:"absolute",left:l+"%",fontSize:11,color:"#8a8a8a"}}>{m}</span>)}</div>
+      <div style={{position:"relative",height:52}}>
+        {MO.map(([m,l])=><div key={m} style={{position:"absolute",left:l+"%",top:0,bottom:0,borderLeft:"1px solid #ececea"}}/>)}
+        {PH.map((p,i)=>{const l=pos(dn(p.s)),r=pos(dn(p.e)+1),cur=i===curi;return <div key={i} title={p.n+" · "+p.dl} style={{position:"absolute",left:"calc("+l+"% + 1px)",width:"calc("+(r-l)+"% - 2px)",top:8,height:36,zIndex:1,background:cur?DP:FL,color:cur?"#ffffff":IK,display:"flex",flexDirection:"column",justifyContent:"center",padding:"0 10px",overflow:"hidden"}}><div style={{fontSize:13,fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.n}</div></div>;})}
+        {showT&&<div style={{position:"absolute",left:tp+"%",top:0,bottom:0,borderLeft:"1px solid #1a1a1a"}}/>}
       </div>
-      <div style={{position:"relative",height:44}}>
-        {WK.map((_,i)=><div key={i} style={{position:"absolute",left:(i*STEP)+"%",top:0,bottom:0,borderLeft:"1px solid #f2f2f0"}}/>)}
-        {PH.map((p,i)=>{const l=pos(dn(p.s)),r=pos(dn(p.e)+1),cur=i===curi;return <div key={i} title={p.n+" · "+p.dl} style={{position:"absolute",left:"calc("+l+"% + 1.5px)",width:"calc("+(r-l)+"% - 3px)",top:0,height:44,background:p.c,display:"flex",flexDirection:"column",justifyContent:"center",padding:"0 9px",overflow:"hidden",boxShadow:cur?"inset 0 0 0 2px #000000":"none"}}><div style={{fontSize:11,fontWeight:700,color:"#fff",lineHeight:1.2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.n}</div><div style={{fontSize:9,fontWeight:500,color:"#ffffff",whiteSpace:"nowrap"}}>{p.dl}</div></div>;})}
-        <div style={{position:"absolute",left:qP+"%",top:-5,bottom:-15,borderLeft:"1.5px dotted #6b7280",zIndex:2}}><span style={{position:"absolute",bottom:-13,left:0,transform:"translateX(-50%)",fontSize:8.5,fontWeight:700,color:"#6b7280",whiteSpace:"nowrap"}}>◆ Questions Sep 28</span></div>
-        <div style={{position:"absolute",left:bidsP+"%",top:-5,bottom:-15,borderLeft:"1.5px solid #000000",zIndex:2}}><span style={{position:"absolute",bottom:-13,left:0,transform:"translateX(-90%)",fontSize:8.5,fontWeight:700,color:"#000000",whiteSpace:"nowrap"}}>◆ Bids Oct 23</span></div>
-        {showT?<div style={{position:"absolute",left:tp+"%",top:-5,bottom:-15,borderLeft:"1.5px dashed #ef4444",zIndex:3}}><span style={{position:"absolute",top:-12,left:0,transform:"translateX(-50%)",fontSize:8.5,fontWeight:700,color:"#ef4444",background:"#fff",padding:"0 3px",whiteSpace:"nowrap"}}>Today</span></div>:null}
+      <div style={{position:"relative",height:18}}>{PH.map((p,i)=>{const l=pos(dn(p.s));return <span key={i} style={{position:"absolute",left:"calc("+l+"% + 11px)",fontSize:11,color:"#8a8a8a",whiteSpace:"nowrap"}}>{p.dl}</span>;})}</div>
+      <div style={{position:"relative",height:22,marginTop:6}}>
+        <span className="dl-ms" style={{left:qP+"%"}}><i/>Questions Sep 28</span>
+        <span className="dl-ms" style={{left:bidsP+"%",transform:"translateX(-100%)",flexDirection:"row-reverse"}}><i/>Bids Oct 23</span>
       </div>
-    </div>
+    </div></div>
+    <div className="dl-tlm">{PH.map((p,i)=><div key={i} className="dl-tlm-r"><span className="dl-sq" style={{background:i===curi?DP:FL}}/><span className="dl-tlm-n">{p.n}</span><span className="dl-tlm-d">{p.dl}</span></div>)}
+      <div className="dl-tlm-r"><span className="dl-sq" style={{background:"#1a1a1a"}}/><span className="dl-tlm-n">Questions Due</span><span className="dl-tlm-d">Sep 28</span></div>
+      <div className="dl-tlm-r"><span className="dl-sq" style={{background:"#1a1a1a"}}/><span className="dl-tlm-n">Bids Due</span><span className="dl-tlm-d">Oct 23</span></div></div>
   </div>;
 })():(
     <div className="card" style={{padding:"12px 8px",display:"flex",marginBottom:14}}>{DEAL_STAGES.map((s,i)=>{const done=i<stage,cur=i===stage;return <button key={s} onClick={()=>setDeal(deal.id,{stage:i})} style={{flex:1,border:"none",background:"none",padding:"4px 6px",textAlign:"center",cursor:"pointer"}}><div style={{height:cur?4:3,background:SG[i],opacity:done||cur?1:0.34,marginBottom:8}}/><div style={{fontSize:11,fontWeight:cur?700:500,color:cur?SG[i]:done?"#3d3d3d":"#8c8c8c"}}>{s}</div><div style={{fontSize:9,letterSpacing:"0.08em",textTransform:"uppercase",color:"#8c8c8c",marginTop:2}}>{done?"Done":cur?"Current":""}</div></button>;})}</div>
     )}
-    {/* subtabs */}
-    <div style={{fontSize:10,letterSpacing:"0.09em",textTransform:"uppercase",color:"#ffffff",fontWeight:600,marginBottom:8}}>Sheets</div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:6}}>
-    {[["interactions","💬","Interactions",dealInts.length+" logged","Full activity history"],["people","📊","Investor Log",logCount+" investors","Excel-style outreach sheet"],["work","✅","Workstreams",openTasksN+" open tasks","Deal to-do list"],["comps","📈","Comps & valuation",preMoney!=null?dmoney(preMoney)+" pre · "+dmoney(postMoney)+" post":"Sync comps to value",preMoney!=null?("Snoonu "+_V.txM.toFixed(1)+"x on 2026E revenue + "+dmoney(RAISE_M)+" raise"):"Valuation model"]].map(([k,ic,ti,st,su])=>(
-      <div key={k} className="card" onClick={()=>setOpenSheet(k)} style={{padding:"18px 18px 16px",cursor:"pointer",transition:"transform .06s"}} onMouseOver={e=>{e.currentTarget.style.boxShadow="0 6px 22px rgba(0,0,0,0.18)";}} onMouseOut={e=>{e.currentTarget.style.boxShadow="none";}}>
-        <div style={{fontWeight:700,fontSize:15,color:"#1a1a1a"}}>{ti}</div>
-        <div style={{fontVariantNumeric:"tabular-nums",fontSize:12.5,color:"#444",marginTop:4,fontWeight:500}}>{st}</div>
-        <div style={{fontSize:11,color:"#999",marginTop:2}}>{su}</div>
-        <div style={{fontSize:11,color:"#4f6ef7",marginTop:12,fontWeight:500}}>Open sheet ↗</div>
-      </div>))}
+    <div className="card" style={{padding:0,marginBottom:6}}>
+      <div className="dl-hd" style={{padding:"16px 20px 8px"}}><div style={{fontSize:14,fontWeight:600,color:"#1a1a1a"}}>Sheets</div></div>
+      {[["interactions","Interactions",dealInts.length+" logged","Every interaction tagged to "+deal.name],["people","Investor Log",logCount+" investors","Outreach status for each investor"],["work","Workstreams",openTasksN+" open tasks","Tasks for this deal"],["comps","Comps and Valuation",preMoney!=null?dmoney(preMoney)+" pre · "+dmoney(postMoney)+" post":"Sync comps to value",preMoney!=null?("Snoonu "+_V.txM.toFixed(1)+"x on 2026E revenue plus "+dmoney(RAISE_M)+" raise"):"Valuation model"]].map(([k,ti,st,su])=>(
+        <div key={k} className="dl-sh" onClick={()=>setOpenSheet(k)}>
+          <div className="dl-sh-t">{ti}</div><div className="dl-sh-s">{su}</div><div className="dl-sh-n">{st}</div><div className="dl-sh-a">›</div>
+        </div>))}
     </div>
     {openSheet&&<div style={{position:"fixed",inset:0,zIndex:400,background:"#f7f7f5",display:"flex",flexDirection:"column"}}><div style={{background:"#000000",color:"#fff",padding:"0 20px",height:48,display:"flex",alignItems:"center",gap:12,flexShrink:0}}><span style={{fontSize:16}}>{deal.icon}</span><span style={{fontWeight:700,fontSize:14}}>{deal.name}</span><span style={{color:"#8a8a8a"}}>/</span><span style={{fontWeight:600,fontSize:13}}>{({interactions:"Interactions",people:"Investor Log",work:"Workstreams",comps:"Comps & valuation"})[openSheet]}</span><div style={{flex:1}}/><button onClick={()=>setOpenSheet(null)} style={{background:"rgba(255,255,255,0.12)",border:"none",color:"#fff",padding:"6px 14px",cursor:"pointer",fontSize:12}}>✕ Close</button></div><div className="scroll" style={{flex:1,overflow:"auto",padding:"18px 22px"}}>
     {openSheet==="interactions"&&<div style={{display:"flex",flexDirection:"column",gap:8}}>
@@ -2031,8 +2052,8 @@ return <div>
     <button style={{...nav,fontSize:12,padding:"6px 14px",background:showDone?"rgba(255,255,255,0.15)":"rgba(255,255,255,0.06)"}} aria-expanded={showDone} onClick={()=>setShowDone(!showDone)}>Done This Week · {done.length}</button>
   </div>
   {showDone&&<div className="card" style={{padding:"12px 20px",marginBottom:12}}>{done.map(t=><div key={t.id} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderBottom:"0.5px solid #f0f0ee",fontSize:13}}><span style={{flex:1,color:"#999",textDecoration:"line-through"}}>{t.title}</span><span className="proj-tag" style={{"--pc":cxColor(pname(t))}}>{pname(t)}</span><button onClick={()=>upd(t.id,{status:"todo",completedAt:""})} style={{background:"none",border:"none",padding:0,fontSize:11,color:"#4f6ef7"}}>Put Back</button></div>)}{done.length===0&&<div style={{fontSize:13,color:"#999"}}>Nothing checked off in the last week</div>}</div>}
-  <div className="td-grid" style={view==="project"?{gridAutoFlow:"column",gridAutoColumns:"minmax(200px,1fr)",overflowX:"auto"}:{gridTemplateColumns:"repeat("+cols.length+",minmax(0,1fr))"}}>
-    {cols.map(c=>{const l=inCol(c.k),hot=over&&over.c===c.k&&!over.b&&drag;return <section key={c.k} aria-label={c.t} onDragOver={e=>{e.preventDefault();if(!over||over.c!==c.k||over.b)setOver({c:c.k,b:null});}} onDrop={e=>{e.preventDefault();drop(c.k,null);}} className="td-col" data-now={c.now?"1":undefined} style={{background:hot?"#eef1f6":"#ffffff",boxShadow:c.now?"inset 0 0 0 2px #4f6ef7":"none"}}>
+  <div className="td-grid" style={{gridTemplateColumns:"repeat("+cols.length+",minmax(0,1fr))"}}>
+    {cols.map(c=>{const l=inCol(c.k),hot=over&&over.c===c.k&&!over.b&&drag;return <section key={c.k} aria-label={c.t} onDragOver={e=>{e.preventDefault();if(!over||over.c!==c.k||over.b)setOver({c:c.k,b:null});}} onDrop={e=>{e.preventDefault();drop(c.k,null);}} className="td-col" data-ns={view==="week"&&c.k===""?"1":undefined} data-now={c.now?"1":undefined} style={{background:hot?"#eef1f6":"#ffffff",boxShadow:c.now?"inset 0 0 0 2px #4f6ef7":"none"}}>
       <div style={{display:"flex",alignItems:"center",gap:7,padding:"2px 4px 10px"}}>{c.c&&<i style={{width:8,height:8,background:c.c,flex:"none"}}/>}<span className="hd" style={{flex:1,color:c.now?"#4f6ef7":"#1a1a1a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{c.t}</span><span style={{fontSize:11,color:"#999"}}>{l.length||""}</span></div>
       {l.map(Tile)}
       {adding===c.k+"|"+view?<input autoFocus value={draft} placeholder="New task" aria-label={"New task, "+c.t} onChange={e=>setDraft(e.target.value)} onBlur={()=>{submit(c.k);setAdding("");}} onKeyDown={e=>{if(e.key==="Enter")submit(c.k);if(e.key==="Escape"){setDraft("");setAdding("");}}} style={{fontSize:13,padding:"7px 9px"}}/>:<button className="td-add" aria-label={"Add a task, "+c.t} onClick={()=>{setDraft("");setAdding(c.k+"|"+view);}}>+ Add task</button>}
@@ -2125,7 +2146,7 @@ const [summaryLoading,setSummaryLoading]=useState(false);
 const [recording,setRecording]=useState(false);
 const [mediaRec,setMediaRec]=useState(null);
 const [detailNote,setDetailNote]=useState("");
-const [syncStatus,setSyncStatus]=useState("");
+const [syncStatus,setSyncStatus]=useState("");useEffect(()=>{if(syncStatus&&syncStatus.includes("✓")&&!/NOT|fail|missing/i.test(syncStatus)){const t=setTimeout(()=>setSyncStatus(""),3000);return()=>clearTimeout(t);}},[syncStatus]);
 const [syncing,setSyncing]=useState(false);
 const [sbUrl,setSbUrl]=useState(()=>localStorage.getItem("sb_url")||"");
 const [sbKey,setSbKey]=useState(()=>localStorage.getItem("sb_key")||"");
