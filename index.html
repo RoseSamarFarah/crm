@@ -24,7 +24,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif!important;}
 body{background:#000000;color:#1a1a1a;font-size:14px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;}
-input,select,textarea{background:#f3f3f0;border:0.5px solid #ddd;border-radius:0;padding:8px 12px;color:#1a1a1a;outline:none;width:100%;font-size:16px;}
+input,select,textarea{background:#f3f3f0;border:0.5px solid #ddd;border-radius:0;padding:8px 12px;color:#1a1a1a;outline:none;width:100%;font-size:13px;}
 input:focus,select:focus,textarea:focus{border-color:#4f6ef7;}
 button{cursor:pointer;border-radius:0;padding:6px 14px;border:0.5px solid #ddd;background:#f3f3f0;color:#1a1a1a;}
 button:hover{background:#e8e8e8;}
@@ -70,23 +70,6 @@ button:hover{background:#e8e8e8;}
 @keyframes capSpin{to{transform:rotate(360deg)}}
 .cap-spin{width:28px;height:28px;border:2px solid #333;border-top-color:#5b9cf2;border-radius:50%;animation:capSpin 0.9s linear infinite;margin:0 auto;}
 /* ===== WORK LOG, DEC 2026 ===== */
-.cx-page{font-size:16px;line-height:1.45;color:#000000;padding:30px 32px 56px;}
-.cx-page button{border:0;background:none;border-radius:0;padding:0;color:inherit;line-height:inherit;}
-.cx-page button:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px;}
-.cx-h1{font-size:44px;line-height:1;font-weight:500;letter-spacing:-0.025em;}
-.cx-h2{font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-0.015em;}
-.cx-page .cx-day:hover{background:#efefef!important;}
-.cx-page .cx-row:hover{background:#f7f7f7;}
-.cx-page .cx-plus:hover,.cx-page .cx-arrow:hover{background:#efefef;color:#000000;}
-.cx-page button.cx-arrow{width:34px;height:34px;border-radius:7px;font-size:20px;line-height:1;}
-.cx-page button.cx-arrow:disabled{opacity:.25;cursor:default;}
-.cx-page .cx-in{width:100%;min-height:38px;border:1px solid #d4d4d4;border-radius:7px;background:#ffffff;padding:8px 10px;font-size:15px;line-height:1.35;color:#000000;resize:vertical;}
-.cx-page select.cx-in{padding:0 8px;height:38px;}
-.cx-page .cx-in:focus{border-color:#000000;}
-.cx-page input::placeholder,.cx-page textarea::placeholder{color:#6b6b6b;}
-/* the approved design, scaled as one piece to Collective's text size */
-.cx-page{zoom:.8;background:#ffffff;color:#000000;padding:24px 26px 32px!important;box-shadow:none;}
-.cx-page .cx-h1{font-size:30px;}
 /* ===== MOBILE ===== */
 .mob-app{display:none;}
 @media(max-width:700px){
@@ -186,6 +169,23 @@ button.kpr:hover .n{text-decoration:underline;text-underline-offset:3px;}
 .bar .drop button,.bar .drop label{display:block;width:100%;text-align:left;padding:7px 18px;}
 .bar .drop button:hover,.bar .drop label:hover{background:#ffffff;color:#000000;}
 .desk-app .sbar{width:100%;max-width:1440px;margin:0 auto;padding:2px 32px;color:#ffffff;}
+.cx-page{font-size:13px;line-height:1.5;color:#000000;background:#ffffff;padding:18px 20px 26px;}
+.cx-page button{border:0;background:none;border-radius:0;padding:0;color:inherit;line-height:inherit;}
+.cx-page button:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px;}
+.cx-h1,.cx-h2{font-size:14px;line-height:1.4;font-weight:600;}
+.cx-page .cx-day:hover{background:#efefef!important;}
+.cx-page button.cx-arrow{width:26px;height:26px;font-size:16px;line-height:1;}
+.cx-page button.cx-arrow:hover{background:#efefef;}
+.cx-page button.cx-arrow:disabled{opacity:.25;cursor:default;}
+.cx-page .cx-in{width:100%;min-height:32px;border:1px solid #d4d4d4;background:#ffffff;padding:6px 9px;font-size:13px;line-height:1.35;color:#000000;}
+.cx-page select.cx-in{padding:0 8px;height:32px;}
+.cx-page .cx-in:focus{border-color:#000000;}
+details.bfd>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+details.bfd>summary::-webkit-details-marker{display:none;}
+details.bfd>summary::after{content:"+";color:#999999;font-size:15px;line-height:1;}
+details.bfd[open]>summary::after{content:"–";}
+details.bfd{border-top:0.5px solid #f0f0ee;padding:11px 0;}
+details.bfd[open]>summary{margin-bottom:4px;}
 /* ===== PHONE: same pages, one column ===== */
 @media(max-width:700px){
 html,body{overflow-x:hidden;}
@@ -203,16 +203,22 @@ html,body{overflow-x:hidden;}
 .desk-app .sbar>span{white-space:nowrap;}
 .page{padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 48px)!important;}
 .greet>div:last-child{display:none;}
-.desk-app [style*="grid-template-columns: 1fr 1fr"],.desk-app [style*="grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr)"],.desk-app [style*="grid-template-columns: 210px"],.desk-app [style*="grid-template-columns: 236px"],.desk-app [style*="grid-template-columns: 160px"],.bfs{grid-template-columns:minmax(0,1fr)!important;}
+.desk-app [style*="grid-template-columns: 1fr 1fr"],.desk-app [style*="grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr)"],.desk-app [style*="grid-template-columns: 168px"],.desk-app [style*="grid-template-columns: 189px"],.desk-app [style*="grid-template-columns: 128px"],.bfs{grid-template-columns:minmax(0,1fr)!important;}
 .bfs{gap:6px 0;}
 .desk-app [style*="max-width: 220px"]{display:none!important;}
-.desk-app input,.desk-app select,.desk-app textarea{font-size:16px!important;}
+.desk-app input,.desk-app select,.desk-app textarea{font-size:14px!important;}
+.desk-app select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px!important;}
+.cfilter input{flex:1 1 100%!important;min-width:0!important;}
+.cfilter select{flex:1 1 0!important;width:auto!important;min-width:0!important;}
+.cfilter input,.cfilter select{height:40px;padding:0 12px;border:0;}
+.bfs{border-top:0;padding-top:4px;}
+.bfs>.sh{color:#999999;font-weight:500;font-size:11px;padding:6px 0 4px;}
+.bfi{padding-bottom:0;}
+.bfs>div>.bfi:not(details){border-top:0.5px solid #f0f0ee;padding:10px 0;}
 .td-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:6px;margin:0 -12px;padding:0 12px 8px;-webkit-overflow-scrolling:touch;}
 .td-col{flex:0 0 78vw;scroll-snap-align:center;min-height:calc(100dvh - 230px);}
 .calcell{padding:4px 2px!important;min-height:0!important;}
 .calcell>div{padding-left:2px!important;padding-right:2px!important;}
-.cx-page{zoom:.86;padding:18px 16px 24px!important;}
-.cx-page .cx-h1{font-size:24px;}
 button.kpr .n{width:auto!important;flex:1!important;}
 button.kpr .n+span{display:none;}
 .modal{padding:18px;}
@@ -854,7 +860,7 @@ String(body||"").replace(/\r/g,"").split("\n").forEach(ln=>{if(!ln.trim())return
 const BfH=({t})=>{const g=briefGroup(t);return <div className="sh">{g>=0&&<i style={{background:CX_DEEP[g]}}/>}<span>{titleCase(t)}</span></div>;};
 function BriefPage({body}){return <React.Fragment>{briefParse(body).map((s,i)=><div className="card" key={i} style={{padding:"16px 20px 6px",marginBottom:14}}>{s.t&&<div className="hd">{titleCase(s.t)}</div>}{s.g.map((g,j)=><div className="bfs" key={j}><BfH t={g.h}/><div>
   {g.t&&<div className="bfi"><p>{briefInline(g.t)}</p></div>}
-  {g.items.map((x,k)=><div className="bfi" key={k}>{x.h&&<BfH t={x.h}/>}{x.t&&<p>{briefInline(x.t)}</p>}{x.k.map((y,l)=>y.h?<div className="sub" key={l}><b>{titleCase(y.h)}</b><span>{briefInline(y.t)}</span></div>:<p key={l}>{briefInline(y.t)}</p>)}</div>)}
+  {g.items.map((x,k)=>{const body=<React.Fragment>{x.t&&<p>{briefInline(x.t)}</p>}{x.k.map((y,l)=>y.h?<div className="sub" key={l}><b>{titleCase(y.h)}</b><span>{briefInline(y.t)}</span></div>:<p key={l}>{briefInline(y.t)}</p>)}</React.Fragment>;return window.innerWidth<=700&&x.h?<details className="bfi bfd" key={k}><summary><BfH t={x.h}/></summary>{body}</details>:<div className="bfi" key={k}>{x.h&&<BfH t={x.h}/>}{body}</div>;})}
 </div></div>)}</div>)}</React.Fragment>;}
 function BriefView({briefs,onRefresh,mobile}){
 const [idx,setIdx]=useState(0);const list=briefs||[];const cur=list[idx];
@@ -1890,8 +1896,8 @@ const cxAddMonth=(m,n)=>{const [y,mm]=m.split("-").map(Number);return cxK(new Da
 /* logged work that was a call, meeting, or message already shows as a person in the calendar, so it gets no tile */
 const cxIsTalk=s=>/^(call|called|two calls|coffee|met |intro call|reached out|followed up|gently followed|emailed|messaged|replied|briefed|big outreach|new outreach|continued outreach|investor outreach|strategic outreach|investor meeting|weekly strategy meeting|set up a (call|meeting)|confirmed the (call|meeting)|updated omar|research portal: met|speaker outreach|advisory agreement: chased|spoke|invited)/i.test((s||"").trim());
 const CxSq=({g,size=9})=><span aria-hidden="true" style={{flex:"none",width:size,height:size,borderRadius:2,background:CX_DEEP[g]}}/>;
-const CxKey=({type})=><div style={{display:"flex",flexWrap:"wrap",gap:"6px 22px"}}>{type?Object.keys(CX_TYPE).map(n=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:15,color:"#404040"}}><span aria-hidden="true" style={{width:9,height:9,borderRadius:2,background:CX_TYPE[n][1]}}/>{n}</span>):CX_G.map((n,i)=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:15,color:"#404040"}}><CxSq g={i}/>{n}</span>)}</div>;
-const CxSeg=({on,onClick,children,small})=><button className="cx-seg" onClick={onClick} aria-pressed={!!on} style={{height:small?34:36,borderRadius:7,padding:small?"0 12px":"0 16px",fontSize:small?15:16,fontWeight:500,background:on?"#000000":"#efefef",color:on?"#ffffff":"#404040"}}>{children}</button>;
+const CxKey=({type})=><div style={{display:"flex",flexWrap:"wrap",gap:"5px 18px"}}>{type?Object.keys(CX_TYPE).map(n=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:12,color:"#404040"}}><span aria-hidden="true" style={{width:7,height:7,borderRadius:2,background:CX_TYPE[n][1]}}/>{n}</span>):CX_G.map((n,i)=><span key={n} style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:12,color:"#404040"}}><CxSq g={i}/>{n}</span>)}</div>;
+const CxSeg=({on,onClick,children,small})=><button className="cx-seg" onClick={onClick} aria-pressed={!!on} style={{height:small?34:36,borderRadius:7,padding:small?"0 10px":"0 13px",fontSize:small?15:16,fontWeight:500,background:on?"#000000":"#efefef",color:on?"#ffffff":"#404040"}}>{children}</button>;
 
 /* ---------- Work Log ---------- */
 function WorkLogPage({workLog,interactions,contacts,projects,workWeeks,saveWeek,addWorkLog,openInteraction,jump}){
@@ -1923,44 +1929,44 @@ const fromLog=ks=>{const by={};ks.forEach(k=>(DAY[k]||{rows:[]}).rows.forEach(r=
 const weekKeys=w=>Array.from({length:7},(_,i)=>cxPlus(w,i));
 const rec=w=>recs[w]||null;const itemsOf=w=>rec(w)&&rec(w).items.length?rec(w).items:fromLog(weekKeys(w));
 const line="1px solid #e3e3e3";
-const Tag=({g,children})=><span style={{display:"flex",alignItems:"center",gap:7,fontSize:15,marginBottom:4,color:"#5c5c5c"}}>{g!==undefined&&g>=0&&<CxSq g={g}/>}{children}</span>;
-const Step=({d,t})=><div style={{display:"flex",gap:12,padding:"0 0 10px",color:"#404040"}}><span style={{width:34,flex:"none",color:"#6b6b6b"}}>{d?cxDay3(d):""}</span><span style={{overflowWrap:"anywhere"}}>{t}</span></div>;
+const Tag=({g,children})=><span style={{display:"flex",alignItems:"center",gap:6,fontSize:12,marginBottom:3,color:"#5c5c5c"}}>{g!==undefined&&g>=0&&<CxSq g={g}/>}{children}</span>;
+const Step=({d,t})=><div style={{display:"flex",gap:10,padding:"0 0 8px",color:"#404040"}}><span style={{width:27,flex:"none",color:"#6b6b6b"}}>{d?cxDay3(d):""}</span><span style={{overflowWrap:"anywhere"}}>{t}</span></div>;
 const startEdit=x=>{const r=rec(x);setEdit({week:x,headline:r?r.headline:"",items:JSON.parse(JSON.stringify(r&&r.items.length?r.items:fromLog(weekKeys(x)).map(i=>({...i,t:i.t||""}))))});};
 const saveEdit=()=>{const items=edit.items.map(i=>({...i,t:(i.t||"").trim(),s:(i.s||[]).map(x=>({...x,t:(x.t||"").trim()})).filter(x=>x.t)})).filter(i=>i.t||i.s.length).map(i=>i.t?i:{...i,t:i.s[0].t});saveWeek({week:edit.week,headline:edit.headline.trim(),items});setEdit(null);};
 const ei=(i,patch)=>setEdit(e=>({...e,items:e.items.map((x,j)=>j===i?{...x,...patch}:x)}));
 const es=(i,k,patch)=>ei(i,{s:edit.items[i].s.map((x,j)=>j===k?{...x,...patch}:x)});
 const addWork=()=>{const t=add.t.trim();if(!t||!add.d)return;const p=CX_G[add.g],w=cxMon(add.d);addWorkLog({date:add.d,client:CX_CLIENT[add.g],area:add.g===2?"Business Development":"",work:t});
   const r=rec(w);if(r&&r.items.length){const items=JSON.parse(JSON.stringify(r.items));items.push({p,t,s:[{d:add.d,t}]});saveWeek({...r,items});}setAdd(a=>({...a,t:""}));};
-const back={height:32,padding:0,color:"#6b6b6b",fontSize:16,background:"none"};
+const back={height:26,padding:0,color:"#6b6b6b",fontSize:13,background:"none"};
 const allWeeks=Array.from(new Set([...Object.keys(recs),...Object.keys(DAY).filter(k=>DAY[k].rows.length).map(cxMon)])).filter(x=>x<=td).sort((a,b)=>b.localeCompare(a));
 const shown=x=>itemsOf(x).filter(i=>s.f===-1||cxGroup(i.p)===s.f);
 const pickWeek=x=>{setEdit(null);setS(o=>({...o,key:x,month:cxPlus(x,3).slice(0,7)}));setTimeout(()=>{const n=document.getElementById("cxw-"+x);if(n)n.scrollIntoView({behavior:"smooth",block:"start"});},40);};
 const oldest=allWeeks[allWeeks.length-1]||tw;
-const EditWeek=()=><div style={{maxWidth:860}}>
-  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}><div className="cx-h2">{cxRange(edit.week)}</div><span style={{display:"flex",gap:14}}><button style={back} onClick={()=>setEdit(null)}>Cancel</button><CxSeg small on onClick={saveEdit}>Save</CxSeg></span></div>
+const EditWeek=()=><div style={{maxWidth:688}}>
+  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}><div className="cx-h2">{cxRange(edit.week)}</div><span style={{display:"flex",gap:11}}><button style={back} onClick={()=>setEdit(null)}>Cancel</button><CxSeg small on onClick={saveEdit}>Save</CxSeg></span></div>
   <input className="cx-in" value={edit.headline} placeholder="The week in one line" aria-label="Headline" onChange={e=>setEdit({...edit,headline:e.target.value})}/>
-  {edit.items.map((it,i)=><div key={i} style={{borderTop:line,marginTop:14,paddingTop:14,display:"grid",gap:6}}>
-    <div style={{display:"grid",gridTemplateColumns:"236px minmax(0,1fr) 70px",gap:8}}><select className="cx-in" aria-label="Project" value={it.p} onChange={e=>ei(i,{p:e.target.value})}>{CX_G.map(g=><option key={g}>{g}</option>)}</select><input className="cx-in" style={{fontWeight:600}} value={it.t} placeholder="What you accomplished" aria-label="Accomplishment" onChange={e=>ei(i,{t:e.target.value})}/><button style={back} onClick={()=>setEdit({...edit,items:edit.items.filter((_,j)=>j!==i)})}>Remove</button></div>
-    {it.s.map((x,k)=><div key={k} style={{display:"grid",gridTemplateColumns:"236px minmax(0,1fr) 70px",gap:8}}><select className="cx-in" aria-label="Day" value={x.d} onChange={e=>es(i,k,{d:e.target.value})}>{weekKeys(edit.week).map(d=><option key={d} value={d}>{cxFull(d)}</option>)}</select><input className="cx-in" value={x.t} aria-label="Step" onChange={e=>es(i,k,{t:e.target.value})}/><button style={back} onClick={()=>ei(i,{s:it.s.filter((_,j)=>j!==k)})}>Remove</button></div>)}
+  {edit.items.map((it,i)=><div key={i} style={{borderTop:line,marginTop:11,paddingTop:11,display:"grid",gap:5}}>
+    <div style={{display:"grid",gridTemplateColumns:"189px minmax(0,1fr) 56px",gap:6}}><select className="cx-in" aria-label="Project" value={it.p} onChange={e=>ei(i,{p:e.target.value})}>{CX_G.map(g=><option key={g}>{g}</option>)}</select><input className="cx-in" style={{fontWeight:600}} value={it.t} placeholder="What you accomplished" aria-label="Accomplishment" onChange={e=>ei(i,{t:e.target.value})}/><button style={back} onClick={()=>setEdit({...edit,items:edit.items.filter((_,j)=>j!==i)})}>Remove</button></div>
+    {it.s.map((x,k)=><div key={k} style={{display:"grid",gridTemplateColumns:"189px minmax(0,1fr) 56px",gap:6}}><select className="cx-in" aria-label="Day" value={x.d} onChange={e=>es(i,k,{d:e.target.value})}>{weekKeys(edit.week).map(d=><option key={d} value={d}>{cxFull(d)}</option>)}</select><input className="cx-in" value={x.t} aria-label="Step" onChange={e=>es(i,k,{t:e.target.value})}/><button style={back} onClick={()=>ei(i,{s:it.s.filter((_,j)=>j!==k)})}>Remove</button></div>)}
     <button style={{...back,justifySelf:"start"}} onClick={()=>ei(i,{s:[...it.s,{d:edit.week,t:""}]})}>+ Step</button></div>)}
-  <div style={{borderTop:line,marginTop:14,paddingTop:10}}><button style={back} onClick={()=>setEdit({...edit,items:[...edit.items,{p:"BeeOrder",t:"",s:[]}]})}>+ Accomplishment</button></div>
+  <div style={{borderTop:line,marginTop:11,paddingTop:8}}><button style={back} onClick={()=>setEdit({...edit,items:[...edit.items,{p:"BeeOrder",t:"",s:[]}]})}>+ Accomplishment</button></div>
 </div>;
 return <div className="cx-page">
-  <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><h1 className="cx-h1">Work Log</h1>{(winStart>oldest||winEnd<tw)&&<div style={{display:"flex",gap:4}}><button className="cx-arrow" aria-label="Earlier weeks" disabled={winStart<=oldest} onClick={()=>setS(x=>({...x,end:cxPlus(x.end,-35)}))}>‹</button><button className="cx-arrow" aria-label="Later weeks" disabled={winEnd>=tw} onClick={()=>setS(x=>{const n=cxPlus(x.end,35);return {...x,end:n>tw?tw:n};})}>›</button></div>}</div>
-  <section aria-label="Work per day" style={{marginTop:24,overflowX:"auto"}}><div style={{minWidth:860}}>
-    <div style={{display:"flex"}}>{months.map(m=><button key={m.m} className="cx-day" onClick={()=>{const x=allWeeks.find(k=>cxPlus(k,3).slice(0,7)===m.m);if(x)pickWeek(x);}} style={{flex:m.n+" 1 0",minWidth:0,height:40,borderRadius:6,padding:"0 10px",textAlign:"left",fontSize:17,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",background:s.month===m.m?"#efefef":"transparent",color:s.month===m.m?"#000000":"#6b6b6b"}}>{m.n>5?label(m.m):""}</button>)}</div>
-    <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>pickWeek(w)} style={{flex:"1 1 0",minWidth:0,borderRadius:8,padding:"12px 8px 8px",display:"flex",flexDirection:"column",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
-      <span style={{display:"flex",gap:3,alignItems:"flex-end",marginTop:"auto"}}>{weekKeys(w).map(k=><span key={k} style={{flex:1,display:"flex",flexDirection:"column",gap:3}}>{(DAY[k]||{w:[]}).w.map((g,i)=><span key={i} style={{display:"block",aspectRatio:"1",background:CX_DEEP[g]}}/>)}</span>)}</span>
-      <span style={{display:"block",marginTop:8,fontSize:14,whiteSpace:"nowrap",color:on?"#000000":"#6b6b6b"}}>{cxDm(w)}</span></button>;})}</div>
+  <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><h1 className="cx-h1">Work Log</h1>{(winStart>oldest||winEnd<tw)&&<div style={{display:"flex",gap:3}}><button className="cx-arrow" aria-label="Earlier weeks" disabled={winStart<=oldest} onClick={()=>setS(x=>({...x,end:cxPlus(x.end,-35)}))}>‹</button><button className="cx-arrow" aria-label="Later weeks" disabled={winEnd>=tw} onClick={()=>setS(x=>{const n=cxPlus(x.end,35);return {...x,end:n>tw?tw:n};})}>›</button></div>}</div>
+  <section aria-label="Work per day" style={{marginTop:19,overflowX:"auto"}}><div style={{minWidth:688}}>
+    <div style={{display:"flex"}}>{months.map(m=><button key={m.m} className="cx-day" onClick={()=>{const x=allWeeks.find(k=>cxPlus(k,3).slice(0,7)===m.m);if(x)pickWeek(x);}} style={{flex:m.n+" 1 0",minWidth:0,height:32,borderRadius:6,padding:"0 8px",textAlign:"left",fontSize:13,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",background:s.month===m.m?"#efefef":"transparent",color:s.month===m.m?"#000000":"#6b6b6b"}}>{m.n>5?label(m.m):""}</button>)}</div>
+    <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>pickWeek(w)} style={{flex:"1 1 0",minWidth:0,borderRadius:8,padding:"10px 6px 6px",display:"flex",flexDirection:"column",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
+      <span style={{display:"flex",gap:2,alignItems:"flex-end",marginTop:"auto"}}>{weekKeys(w).map(k=><span key={k} style={{flex:1,display:"block",minWidth:0}}>{(DAY[k]||{w:[]}).w.map((g,i)=><span key={i} style={{display:"block",height:0,paddingTop:"100%",marginTop:2,background:CX_DEEP[g]}}/>)}</span>)}</span>
+      <span style={{display:"block",marginTop:6,fontSize:11,whiteSpace:"nowrap",color:on?"#000000":"#6b6b6b"}}>{cxDm(w)}</span></button>;})}</div>
   </div></section>
-  <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"30px 0 22px"}}>{[[-1,"Everything"],...CX_G.map((n,i)=>[i,n])].map(([i,n])=><button key={n} aria-pressed={s.f===i} className="cx-seg" onClick={()=>setS(x=>({...x,f:i}))} style={{height:34,borderRadius:7,padding:"0 13px",fontSize:15,fontWeight:500,display:"inline-flex",alignItems:"center",gap:8,background:s.f===i?"#000000":"#efefef",color:s.f===i?"#ffffff":"#404040"}}>{i>=0&&<span aria-hidden="true" style={{width:10,height:10,borderRadius:2,background:CX_DEEP[i],boxShadow:s.f===i?"0 0 0 1.5px #ffffff":"none"}}/>}{n}</button>)}</div>
-  {allWeeks.filter(x=>shown(x).length||(edit&&edit.week===x)).map(x=><section key={x} id={"cxw-"+x} style={{borderTop:line,padding:"24px 0 14px",scrollMarginTop:10}}>
+  <div style={{display:"flex",flexWrap:"wrap",gap:6,margin:"24px 0 18px"}}>{[[-1,"Everything"],...CX_G.map((n,i)=>[i,n])].map(([i,n])=><button key={n} aria-pressed={s.f===i} className="cx-seg" onClick={()=>setS(x=>({...x,f:i}))} style={{height:27,borderRadius:7,padding:"0 10px",fontSize:12,fontWeight:500,display:"inline-flex",alignItems:"center",gap:6,background:s.f===i?"#000000":"#efefef",color:s.f===i?"#ffffff":"#404040"}}>{i>=0&&<span aria-hidden="true" style={{width:8,height:8,borderRadius:2,background:CX_DEEP[i],boxShadow:s.f===i?"0 0 0 1.4px #ffffff":"none"}}/>}{n}</button>)}</div>
+  {allWeeks.filter(x=>shown(x).length||(edit&&edit.week===x)).map(x=><section key={x} id={"cxw-"+x} style={{borderTop:line,padding:"19px 0 11px",scrollMarginTop:10}}>
     {edit&&edit.week===x?EditWeek():<React.Fragment>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><div className="cx-h2">{cxRange(x)}</div>{saveWeek&&<button style={back} onClick={()=>startEdit(x)}>Edit</button>}</div>
-    {s.f===-1&&rec(x)&&<p style={{margin:"4px 0 0",fontSize:17,lineHeight:1.4,color:"#404040"}}>{rec(x).headline}</p>}
-    <div style={{marginTop:20}}>{shown(x).map((it,i)=>{const same=it.s.length<2&&it.s[0]&&it.s[0].t===it.t;return <div key={i} style={{display:"grid",gridTemplateColumns:"210px minmax(0,1fr)",gap:20,paddingBottom:18,fontSize:16,lineHeight:1.45}}><span style={{fontSize:15,fontWeight:600,lineHeight:"24px",color:CX_DEEP[Math.max(0,cxGroup(it.p))]}}>{it.p}</span><div>{it.t&&<div style={{fontSize:17,lineHeight:1.4,fontWeight:600,marginBottom:7}}>{it.t}</div>}{!same&&it.s.map((y,j)=><div key={j} style={{display:"flex",gap:12,paddingBottom:5,color:"#404040"}}><span style={{width:34,flex:"none",color:"#6b6b6b"}}>{j&&it.s[j-1].d===y.d?"":cxU(y.d).getUTCDate()}</span><span style={{overflowWrap:"anywhere"}}>{y.t}</span></div>)}</div></div>;})}</div></React.Fragment>}
+    {s.f===-1&&rec(x)&&<p style={{margin:"3px 0 0",fontSize:13,lineHeight:1.4,color:"#404040"}}>{rec(x).headline}</p>}
+    <div style={{marginTop:16}}>{shown(x).map((it,i)=>{const same=it.s.length<2&&it.s[0]&&it.s[0].t===it.t;return <div key={i} style={{display:"grid",gridTemplateColumns:"168px minmax(0,1fr)",gap:16,paddingBottom:14,fontSize:13,lineHeight:1.45}}><span style={{fontSize:12,fontWeight:600,lineHeight:"19px",color:CX_DEEP[Math.max(0,cxGroup(it.p))]}}>{it.p}</span><div>{it.t&&<div style={{fontSize:13,lineHeight:1.4,fontWeight:600,marginBottom:6}}>{it.t}</div>}{!same&&it.s.map((y,j)=><div key={j} style={{display:"flex",gap:10,paddingBottom:4,color:"#404040"}}><span style={{width:27,flex:"none",color:"#6b6b6b"}}>{j&&it.s[j-1].d===y.d?"":cxU(y.d).getUTCDate()}</span><span style={{overflowWrap:"anywhere"}}>{y.t}</span></div>)}</div></div>;})}</div></React.Fragment>}
   </section>)}
-  <div style={{borderTop:line,paddingTop:20,display:"grid",gridTemplateColumns:"160px 210px minmax(0,1fr) auto",gap:8,alignItems:"center"}}><input className="cx-in" type="date" max={td} aria-label="Day" value={add.d} onChange={e=>setAdd({...add,d:e.target.value})}/><select className="cx-in" aria-label="Project" value={add.g} onChange={e=>setAdd({...add,g:Number(e.target.value)})}>{CX_G.map((g,i)=><option key={g} value={i}>{g}</option>)}</select><input className="cx-in" value={add.t} placeholder="Add what you did" aria-label="Add what you did" onChange={e=>setAdd({...add,t:e.target.value})} onKeyDown={e=>{if(e.key==="Enter")addWork();}}/><CxSeg on onClick={addWork}>Add</CxSeg></div>
+  <div style={{borderTop:line,paddingTop:16,display:"grid",gridTemplateColumns:"128px 168px minmax(0,1fr) auto",gap:6,alignItems:"center"}}><input className="cx-in" type="date" max={td} aria-label="Day" value={add.d} onChange={e=>setAdd({...add,d:e.target.value})}/><select className="cx-in" aria-label="Project" value={add.g} onChange={e=>setAdd({...add,g:Number(e.target.value)})}>{CX_G.map((g,i)=><option key={g} value={i}>{g}</option>)}</select><input className="cx-in" value={add.t} placeholder="Add what you did" aria-label="Add what you did" onChange={e=>setAdd({...add,t:e.target.value})} onKeyDown={e=>{if(e.key==="Enter")addWork();}}/><CxSeg on onClick={addWork}>Add</CxSeg></div>
 </div>;
 }
 
@@ -2636,8 +2642,8 @@ return(
 <div key={item.id+"_"+idx} onClick={()=>{if(item.contactObj){setSelected(item.contactObj);setTab("contacts");}}} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderBottom:idx<recent3.length-1?"0.5px solid #f5f5f5":"none",cursor:"pointer"}}>
 <div style={{width:28,height:28,borderRadius:"50%",background:avatarColor(item.cName),display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:600,color:"#fff",flexShrink:0}}>{initials(item.cName)}</div>
 <div style={{flex:1,minWidth:0}}>
-<div style={{fontWeight:500,fontSize:12,color:"#1a1a1a"}}>{item.cName}</div>
-<div style={{fontSize:10,color:"#999"}}>{item.note?(item.note.replace(/\*+/g,"")).slice(0,60)+(item.note.length>60?"…":""):""}</div>
+<div style={{fontWeight:500,fontSize:12,color:"#1a1a1a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{item.cName}</div>
+<div style={{fontSize:10,color:"#999",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{item.note?(item.note.replace(/\*+/g,"")).slice(0,60)+(item.note.length>60?"…":""):""}</div>
 </div>
 <div style={{textAlign:"right",flexShrink:0}}>
 <div style={{fontSize:10,color:"#999"}}>{fmtDate(item.date)}</div>
@@ -2702,7 +2708,7 @@ return(
 {tab==="contacts"&&!selected&&(
 <div>
 <div style={{marginBottom:12}}><Seg items={[["contacts","Contacts"],["groups","Groups"]]} value={tab} onPick={k=>goTab(k)}/></div>
-<div style={{display:"flex",gap:8,marginBottom:8,flexWrap:"wrap",alignItems:"center"}}>
+<div className="cfilter" style={{display:"flex",gap:8,marginBottom:8,flexWrap:"wrap",alignItems:"center"}}>
 <input placeholder="Search name, email…" value={search} onChange={e=>setSearch(e.target.value)} style={{flex:1,minWidth:180,background:"#fff"}}/>
 <select value={filterGroup} onChange={e=>setFilterGroup(e.target.value)} style={{width:"auto",background:"#fff"}}>
 <option value="All">All groups</option>{allGroupNames.map(g=><option key={g}>{g}</option>)}
