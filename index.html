@@ -931,28 +931,30 @@ function bfSplit(t){if(!t)return[];const top=[];let d=0,c="";for(const ch of t){
  if(top.length>=2&&top.every(x=>x.length<90&&!/\.\s/.test(x))&&top.filter(x=>/\)$/.test(x)).length*2>=top.length)return top.map(x=>x.replace(/^and\s+/,""));
  return t.split(/(?<=[a-z0-9\)])\.\s+(?=[A-Z])/).map(x=>x.trim().replace(/\.$/,"")).filter(Boolean);}
 function BfLi({t}){const m=t.match(/^(.*?)\s*\(([^()]*)\)$/);return <li>{m?<React.Fragment>{briefInline(m[1])} <span className="bf-note">{m[2]}</span></React.Fragment>:briefInline(t)}</li>;}
+const cap=t=>{t=String(t||"");const i=t.search(/[A-Za-z]/);return i<0?t:t.slice(0,i)+t[i].toUpperCase()+t.slice(i+1);};
+const noPri=t=>String(t||"").replace(/^(\*\*)?priority\s*\d+\s*[,:\-–]\s*/i,"$1");
 const low2=x=>String(x||"").replace(/\*/g,"").trim().toLowerCase();
 function bfFirst(t){const a=bfSplit(t);return [a[0]||"",a.slice(1)];}
 function BfPri({x}){const [open,setOpen]=React.useState(false);const g=briefGroup(x.h);const col=g>=0?CX_DEEP[g]:"#1a1a1a";const [lead,rest]=bfFirst(x.t);const extra=rest.length+x.k.length;
  return <div className="b3-p" style={{borderLeftColor:col,cursor:extra>0?"pointer":"default"}} onClick={()=>extra>0&&setOpen(!open)} title={extra>0?(open?"Show less":"Show more"):undefined}>
-  <div className="b3-pt">{g>=0&&low2(CX_G[g])!==low2(x.h)&&<span style={{color:col}}>{CX_G[g]}</span>}{titleCase(x.h)}</div>
-  {lead&&<div className="b3-pl">{briefInline(lead)}</div>}
-  {extra>0&&(open?<ul className="b3-more">{rest.map((t,l)=><BfLi key={l} t={t}/>)}{x.k.flatMap(y=>bfSplit(y.t)).map((t,l)=><BfLi key={"k"+l} t={t}/>)}</ul>:null)}
+  <div className="b3-pt">{g>=0&&low2(CX_G[g])!==low2(noPri(x.h))&&<span style={{color:col}}>{CX_G[g]}</span>}{titleCase(noPri(x.h))}</div>
+  {lead&&<div className="b3-pl">{briefInline(cap(lead))}</div>}
+  {extra>0&&(open?<ul className="b3-more">{rest.map((t,l)=><BfLi key={l} t={cap(t)}/>)}{x.k.flatMap(y=>bfSplit(y.t)).map((t,l)=><BfLi key={"k"+l} t={cap(t)}/>)}</ul>:null)}
  </div>;}
 function BriefPage({body}){const secs=briefParse(body);const low=x=>String(x||"").toLowerCase();
  return <React.Fragment>{secs.map((s,i)=>{const isToday=/today/.test(low(s.t));
   if(isToday){const goals=s.g.find(g=>/goal|key move|priorit/.test(low(g.h)));const meet=s.g.find(g=>/meeting/.test(low(g.h)));const fol=s.g.find(g=>/follow/.test(low(g.h)));const others=s.g.filter(g=>g!==goals&&g!==meet&&g!==fol);
-   const fu=fol?fol.items.map(x=>({h:x.h,l:bfSplit(x.t)})):[];const pri=goals?goals.items.filter(x=>x.h):[];
+   const fu=fol?fol.items.map(x=>({h:x.h,l:bfSplit(x.t)})):[];const pri=goals?goals.items.filter(x=>x.h):[];const bad=/^\s*nothing\b|nothing scheduled|not visible|no meetings/i;const meetLines=meet?[...(meet.t&&!bad.test(meet.t)?[{h:"",t:bfSplit(meet.t)[0]||""}]:[]),...meet.items.filter(x=>x.h||!bad.test(x.t||""))].filter(x=>x.t):[];
    return <div className="card b3" key={i}>
     <div className="hd">{titleCase(s.t)}</div>
     
     {pri.length>0&&<div className="b3-sec"><div className="b3-h">Priorities</div>{pri.map((x,k)=><BfPri key={k} x={x}/>)}</div>}
-    {meet&&<div className="b3-sec"><div className="b3-h">{titleCase(meet.h)}</div>{meet.t&&!/nothing scheduled|not visible/i.test(meet.t)&&<div className="b3-line">{briefInline(bfSplit(meet.t)[0]||"")}</div>}{meet.items.filter(x=>!/nothing scheduled|not visible/i.test(x.t||"")||x.h).map((x,k)=><div className="b3-line" key={k}>{x.h&&<b>{titleCase(x.h)}</b>}{briefInline(x.t)}</div>)}</div>}
-    {fu.length>0&&<div className="b3-sec"><div className="b3-h">{titleCase(fol.h)}</div><div className="b3-fu">{fu.map((f,k)=><div className="b3-fc" key={k}><div className="b3-fh">{titleCase(f.h)}</div><ul>{f.l.map((t,l)=><li key={l}>{briefInline(t.replace(/\s*\([^()]*\)$/,""))}</li>)}</ul></div>)}</div></div>}
+    {meet&&(meetLines.length>0)&&<div className="b3-sec"><div className="b3-h">{titleCase(meet.h)}</div>{meetLines.map((x,k)=><div className="b3-line" key={k}>{x.h&&<b>{titleCase(x.h)}</b>}{briefInline(cap(x.t))}</div>)}</div>}
+    {fu.length>0&&<div className="b3-sec"><div className="b3-h">{titleCase(fol.h)}</div><div className="b3-fu">{fu.map((f,k)=><div className="b3-fc" key={k}><div className="b3-fh">{titleCase(f.h)}</div><ul>{f.l.map((t,l)=><li key={l}>{briefInline(cap(t).replace(/\s*\([^()]*\)$/,""))}</li>)}</ul></div>)}</div></div>}
     {others.map((g,k)=><div className="b3-sec" key={k}><div className="b3-h">{titleCase(g.h)}</div>{g.t&&<div className="b3-line">{briefInline(g.t)}</div>}{g.items.map((x,l)=><div className="b3-line" key={l}>{x.h&&<b>{titleCase(x.h)}</b>}{briefInline(x.t)}</div>)}</div>)}
    </div>;}
   return <div className="card b3" key={i}><div className="hd">{titleCase(s.t)}</div>{s.g.map((g,k)=>{const lines=[...bfSplit(g.t),...g.items.flatMap(x=>x.h?[(x.h?titleCase(x.h)+": ":"")+x.t]:bfSplit(x.t))];const gi=briefGroup(g.h);
-   return <div className="b3-row" key={k}><div className="b3-rh">{gi>=0&&<i style={{background:CX_DEEP[gi]}}/>}{titleCase(g.h)}</div><div className="b3-rl">{lines.map((t,l)=><div key={l}>{briefInline(t.replace(/\s*\([^()]*\)/g,""))}</div>)}</div></div>;})}</div>;})}</React.Fragment>;}
+   return <div className="b3-row" key={k}><div className="b3-rh">{gi>=0&&<i style={{background:CX_DEEP[gi]}}/>}{titleCase(g.h)}</div><div className="b3-rl">{lines.map((t,l)=><div key={l}>{briefInline(cap(t).replace(/\s*\([^()]*\)/g,""))}</div>)}</div></div>;})}</div>;})}</React.Fragment>;}
 function cxGroupOf(h){if(!h)return null;const n=String(h).replace(/\*/g,"");const g=cxGroup(n);if(g>=0&&g<5)return CX_DEEP[g];return /conference|panel|hbs/i.test(n)?CX_DEEP[4]:null;}
 function BriefView({briefs,onRefresh,mobile}){
 const [idx,setIdx]=useState(0);const list=briefs||[];const cur=list[idx];
