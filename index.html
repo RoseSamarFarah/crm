@@ -257,6 +257,43 @@ button.kpr .n+span{display:none;}
 @media(max-width:700px){.dl-head{display:none;}.dl-item{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"n x" "s s" "i i";row-gap:4px;}
 .dl-item>div:nth-child(1){grid-area:n;}.dl-item>div:nth-child(2){grid-area:s;font-size:11px;color:#8a8a8a;}.dl-item>div:nth-child(3),.dl-item>div:nth-child(4),.dl-item>div:nth-child(5){display:none;}.dl-item>div:nth-child(6){grid-area:x;}.dl-mob{display:inline;}
 .dl-row,.dl-sh{padding-left:16px;padding-right:16px;}.dl-tlw{display:none;}.dl-tlm{display:block;margin-top:10px;}.dl .card>div:first-child,.dl-hd{padding-left:16px!important;padding-right:16px!important;}}
+.bf2{padding:16px 20px 10px;margin-bottom:12px;}
+.bf2 .hd{font-size:14px;font-weight:600;color:#1a1a1a;padding-bottom:10px;border-bottom:1px solid #ececea;margin-bottom:4px;}
+.bf2-g{padding:12px 0 4px;border-top:1px solid #ececea;}.bf2 .hd+.bf2-g{border-top:0;}
+.bf2-gh{font-size:12px;font-weight:600;color:#8a8a8a;margin-bottom:8px;}
+.bf2-i{margin:0 0 10px;}.bf2-i:has(>.bf2-ul:only-child){margin:0;}.bf2-i:has(>.bf2-ul:only-child) .bf2-ul{margin:0 0 3px;}
+.bf2-ih{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:3px;}.bf2-ih>*{margin:0!important;padding:0!important;}
+.bf2-ul{margin:0 0 8px;padding:0 0 0 18px;font-size:13px;line-height:1.5;color:#404040;}
+
+.bf2-ul li{margin:0 0 3px;padding-left:2px;}.bf2-ul li::marker{color:#9a9a96;}
+.bf2-ul b{color:#1a1a1a;font-weight:600;}
+.bf-note{color:#8a8a8a;}
+@media(max-width:700px){.bf2{padding:14px 16px 8px;}.bf2-ul{font-size:14px;}}
+.b3{padding:16px 20px 18px;margin-bottom:12px;}
+.b3 .hd{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:14px;}
+.b3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0;border:1px solid #ececea;margin-bottom:22px;}
+.b3-st{padding:12px 16px;border-left:1px solid #ececea;}.b3-st:first-child{border-left:0;}
+.b3-n{font-size:30px;font-weight:600;line-height:1;color:#1a1a1a;font-variant-numeric:tabular-nums;}
+.b3-sl{font-size:11px;color:#8a8a8a;margin-top:6px;}
+.b3-sec{margin-top:22px;}.b3 .hd+.b3-sec{margin-top:0;}
+.b3-h{font-size:11px;font-weight:600;color:#8a8a8a;margin-bottom:10px;}
+.b3-p{border-left:3px solid #1a1a1a;padding:2px 0 2px 14px;margin-bottom:16px;}
+.b3-pt{font-size:14px;font-weight:600;color:#1a1a1a;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.b3-pt span{font-size:11px;font-weight:600;order:2;}
+.b3-pl{font-size:13px;color:#404040;line-height:1.5;margin-top:3px;}
+.b3-pk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.5;color:#404040;margin-top:2px;}.b3-pk b{font-weight:600;color:#1a1a1a;}
+.b3-mb{background:none;border:0;padding:0;margin-top:4px;font-size:11px;color:#8a8a8a;cursor:pointer;text-decoration:underline;}
+.b3-more{margin:4px 0 0;padding-left:16px;font-size:13px;line-height:1.5;color:#404040;}
+.b3-line{font-size:13px;color:#404040;line-height:1.5;margin-bottom:2px;}.b3-line b{color:#1a1a1a;font-weight:600;margin-right:6px;}
+.b3-fu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.b3-fc{border-top:2px solid #1a1a1a;padding-top:8px;}
+.b3-fh{font-size:13px;font-weight:600;color:#1a1a1a;display:flex;justify-content:space-between;margin-bottom:6px;}.b3-fh span{color:#8a8a8a;font-weight:500;}
+.b3-fc ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.45;color:#404040;}.b3-fc li{padding:5px 0;border-bottom:1px solid #f0f0ee;}
+.b3-row{display:grid;align-items:start;grid-template-columns:168px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid #ececea;font-size:13px;line-height:1.5;}.b3 .hd+.b3-row{border-top:0;}
+.b3-rh{font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:8px;}.b3-rh i{width:8px;height:8px;display:inline-block;flex:none;}
+.b3-rl{color:#404040;}
+@media(max-width:700px){.b3{padding:14px 16px 14px;}.b3-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.b3-st:nth-child(3){border-left:0;}.b3-st:nth-child(n+3){border-top:1px solid #ececea;}
+.b3-fu{grid-template-columns:1fr;gap:16px;}.b3-row{grid-template-columns:1fr;gap:2px;}.b3-pl,.b3-pk,.b3-line,.b3-fc ul,.b3-rl{font-size:14px;}}
 </style>
 </head>
 <body>
@@ -890,10 +927,33 @@ String(body||"").replace(/\r/g,"").split("\n").forEach(ln=>{if(!ln.trim())return
   const b=ln.match(/^(\s*)[-•*]\s+(.*)$/),lvl=b?Math.floor(b[1].replace(/\t/g,"  ").length/2):0,txt=b?b[2]:ln.trim(),m=txt.match(/^\*\*(.+?)\*\*:?\s*(.*)$/),node={h:m?m[1].replace(/:$/,""):"",t:m?m[2]:txt,k:[]};
   if(lvl===0){g=node;g.items=[];s.g.push(g);it=null;}else if(lvl===1||!it){if(!g){g={h:"",t:"",items:[]};s.g.push(g);}it=node;g.items.push(it);}else it.k.push(node);});return secs;}
 const BfH=({t})=>{const g=briefGroup(t);return <div className="sh">{g>=0&&<i style={{background:CX_DEEP[g]}}/>}<span>{titleCase(t)}</span></div>;};
-function BriefPage({body}){return <React.Fragment>{briefParse(body).map((s,i)=><div className="card" key={i} style={{padding:"16px 20px 6px",marginBottom:14}}>{s.t&&<div className="hd">{titleCase(s.t)}</div>}{s.g.map((g,j)=><div className="bfs" key={j}><BfH t={g.h}/><div>
-  {g.t&&<div className="bfi"><p>{briefInline(g.t)}</p></div>}
-  {g.items.map((x,k)=>{const body=<React.Fragment>{x.t&&<p>{briefInline(x.t)}</p>}{x.k.map((y,l)=>y.h?<div className="sub" key={l}><b>{titleCase(y.h)}</b><span>{briefInline(y.t)}</span></div>:<p key={l}>{briefInline(y.t)}</p>)}</React.Fragment>;return window.innerWidth<=700&&x.h?<details className="bfi bfd" key={k}><summary><BfH t={x.h}/></summary>{body}</details>:<div className="bfi" key={k}>{x.h&&<BfH t={x.h}/>}{body}</div>;})}
-</div></div>)}</div>)}</React.Fragment>;}
+function bfSplit(t){if(!t)return[];const top=[];let d=0,c="";for(const ch of t){if(ch==="(")d++;if(ch===")")d--;if(ch===","&&d===0){top.push(c.trim());c="";}else c+=ch;}if(c.trim())top.push(c.trim());
+ if(top.length>=2&&top.every(x=>x.length<90&&!/\.\s/.test(x))&&top.filter(x=>/\)$/.test(x)).length*2>=top.length)return top.map(x=>x.replace(/^and\s+/,""));
+ return t.split(/(?<=[a-z0-9\)])\.\s+(?=[A-Z])/).map(x=>x.trim().replace(/\.$/,"")).filter(Boolean);}
+function BfLi({t}){const m=t.match(/^(.*?)\s*\(([^()]*)\)$/);return <li>{m?<React.Fragment>{briefInline(m[1])} <span className="bf-note">{m[2]}</span></React.Fragment>:briefInline(t)}</li>;}
+const low2=x=>String(x||"").replace(/\*/g,"").trim().toLowerCase();
+function bfFirst(t){const a=bfSplit(t);return [a[0]||"",a.slice(1)];}
+function BfPri({x}){const [open,setOpen]=React.useState(false);const g=briefGroup(x.h);const col=g>=0?CX_DEEP[g]:"#1a1a1a";const [lead,rest]=bfFirst(x.t);const extra=rest.length+x.k.length;
+ return <div className="b3-p" style={{borderLeftColor:col,cursor:extra>0?"pointer":"default"}} onClick={()=>extra>0&&setOpen(!open)} title={extra>0?(open?"Show less":"Show more"):undefined}>
+  <div className="b3-pt">{g>=0&&low2(CX_G[g])!==low2(x.h)&&<span style={{color:col}}>{CX_G[g]}</span>}{titleCase(x.h)}</div>
+  {lead&&<div className="b3-pl">{briefInline(lead)}</div>}
+  {extra>0&&(open?<ul className="b3-more">{rest.map((t,l)=><BfLi key={l} t={t}/>)}{x.k.flatMap(y=>bfSplit(y.t)).map((t,l)=><BfLi key={"k"+l} t={t}/>)}</ul>:null)}
+ </div>;}
+function BriefPage({body}){const secs=briefParse(body);const low=x=>String(x||"").toLowerCase();
+ return <React.Fragment>{secs.map((s,i)=>{const isToday=/today/.test(low(s.t));
+  if(isToday){const goals=s.g.find(g=>/goal|key move|priorit/.test(low(g.h)));const meet=s.g.find(g=>/meeting/.test(low(g.h)));const fol=s.g.find(g=>/follow/.test(low(g.h)));const others=s.g.filter(g=>g!==goals&&g!==meet&&g!==fol);
+   const fu=fol?fol.items.map(x=>({h:x.h,l:bfSplit(x.t)})):[];const pri=goals?goals.items.filter(x=>x.h):[];
+   return <div className="card b3" key={i}>
+    <div className="hd">{titleCase(s.t)}</div>
+    
+    {pri.length>0&&<div className="b3-sec"><div className="b3-h">Priorities</div>{pri.map((x,k)=><BfPri key={k} x={x}/>)}</div>}
+    {meet&&<div className="b3-sec"><div className="b3-h">{titleCase(meet.h)}</div>{meet.t&&!/nothing scheduled|not visible/i.test(meet.t)&&<div className="b3-line">{briefInline(bfSplit(meet.t)[0]||"")}</div>}{meet.items.filter(x=>!/nothing scheduled|not visible/i.test(x.t||"")||x.h).map((x,k)=><div className="b3-line" key={k}>{x.h&&<b>{titleCase(x.h)}</b>}{briefInline(x.t)}</div>)}</div>}
+    {fu.length>0&&<div className="b3-sec"><div className="b3-h">{titleCase(fol.h)}</div><div className="b3-fu">{fu.map((f,k)=><div className="b3-fc" key={k}><div className="b3-fh">{titleCase(f.h)}</div><ul>{f.l.map((t,l)=><li key={l}>{briefInline(t.replace(/\s*\([^()]*\)$/,""))}</li>)}</ul></div>)}</div></div>}
+    {others.map((g,k)=><div className="b3-sec" key={k}><div className="b3-h">{titleCase(g.h)}</div>{g.t&&<div className="b3-line">{briefInline(g.t)}</div>}{g.items.map((x,l)=><div className="b3-line" key={l}>{x.h&&<b>{titleCase(x.h)}</b>}{briefInline(x.t)}</div>)}</div>)}
+   </div>;}
+  return <div className="card b3" key={i}><div className="hd">{titleCase(s.t)}</div>{s.g.map((g,k)=>{const lines=[...bfSplit(g.t),...g.items.flatMap(x=>x.h?[(x.h?titleCase(x.h)+": ":"")+x.t]:bfSplit(x.t))];const gi=briefGroup(g.h);
+   return <div className="b3-row" key={k}><div className="b3-rh">{gi>=0&&<i style={{background:CX_DEEP[gi]}}/>}{titleCase(g.h)}</div><div className="b3-rl">{lines.map((t,l)=><div key={l}>{briefInline(t.replace(/\s*\([^()]*\)/g,""))}</div>)}</div></div>;})}</div>;})}</React.Fragment>;}
+function cxGroupOf(h){if(!h)return null;const n=String(h).replace(/\*/g,"");const g=cxGroup(n);if(g>=0&&g<5)return CX_DEEP[g];return /conference|panel|hbs/i.test(n)?CX_DEEP[4]:null;}
 function BriefView({briefs,onRefresh,mobile}){
 const [idx,setIdx]=useState(0);const list=briefs||[];const cur=list[idx];
 const nav=(d)=>setIdx(i=>Math.max(0,Math.min(list.length-1,i+d)));
