@@ -983,7 +983,7 @@ function WorkLogCard({workLog,workDays,interactions,contacts,projects,onOpen}){
 const {days}=useWorkDays({workLog,workDays,interactions,contacts,projects});const td=today();
 return <div className="card" style={{padding:"16px 20px",marginBottom:14}}>
   <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:6}}>
-    <span style={{fontWeight:600,fontSize:14}}>Work Log</span>
+    <span style={{fontWeight:600,fontSize:14}}>Record</span>
     <span onClick={onOpen} style={{fontSize:11,color:"#4f6ef7",cursor:"pointer"}}>Open work log</span>
   </div>
   {days.slice(0,6).map(d=><div key={d.date} onClick={onOpen} style={{display:"grid",gridTemplateColumns:"84px minmax(0,1fr) auto",gap:12,alignItems:"baseline",padding:"8px 0",borderTop:"1px solid #f0f0ed",cursor:"pointer"}}>
@@ -1178,7 +1178,7 @@ return <div className="mob-app">
           <span className="when">{fmtDate(r.date)}</span>
         </div>)}
       </React.Fragment>}
-      <div className="mob-sec"><span className="lbl">Work Log</span><span className="more" onClick={()=>{setTview("log");setTab("tasks");}}>All</span></div>
+      <div className="mob-sec"><span className="lbl">Record</span><span className="more" onClick={()=>{setTview("log");setTab("tasks");}}>All</span></div>
       <div style={{display:"flex",gap:8,padding:"0 20px 8px"}}>
         <input placeholder="What did you work on?" value={wlWork} onChange={e=>setWlWork(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&wlWork.trim()){addWorkLog({date:today(),client:wlClient||wlClients[0]||"",area:"",work:wlWork.trim()});setWlWork("");}}} style={{flex:1,padding:"12px 14px",fontSize:15}}/>
         {wlClients.length>0&&<select value={wlClient||wlClients[0]} onChange={e=>setWlClient(e.target.value)} style={{width:"auto",maxWidth:120,fontSize:13,padding:"0 10px"}}>{wlClients.map(c=><option key={c}>{c}</option>)}</select>}
@@ -1206,7 +1206,7 @@ return <div className="mob-app">
       <input className="mob-search" placeholder="Search" value={intSearch} onChange={e=>setIntSearch(e.target.value)} style={{margin:"10px 20px 8px",width:"calc(100% - 40px)"}}/>
       {sortedInts.map(i=><IntRow key={i.id} i={i} onOpen={()=>openInt(i)}/>)}
     </div>}
-    {tab==="tasks"&&<div style={{display:"flex",gap:0,margin:"10px 20px 0",border:"1px solid #2a2a2a"}}>{[["tasks","To Do"],["log","Work Log"]].map(([k,l])=><button key={k} onClick={()=>setTview(k)} style={{flex:1,padding:"9px 0",fontSize:13,fontWeight:tview===k?600:400,background:tview===k?"#f2f2ef":"transparent",color:tview===k?"#000000":"#8d8d88",border:"none"}}>{l}</button>)}</div>}
+    {tab==="tasks"&&<div style={{display:"flex",gap:0,margin:"10px 20px 0",border:"1px solid #2a2a2a"}}>{[["tasks","To Do"],["log","Record"]].map(([k,l])=><button key={k} onClick={()=>setTview(k)} style={{flex:1,padding:"9px 0",fontSize:13,fontWeight:tview===k?600:400,background:tview===k?"#f2f2ef":"transparent",color:tview===k?"#000000":"#8d8d88",border:"none"}}>{l}</button>)}</div>}
     {tab==="tasks"&&tview==="log"&&<WorkLogView workLog={workLog} addWorkLog={addWorkLog} workDays={workDays} saveDay={saveDay} interactions={interactions} contacts={contacts} projects={projects} mobile/>}
     {tab==="tasks"&&tview==="tasks"&&<div>
       <div style={{display:"flex",gap:8,padding:"10px 20px 4px"}}>
@@ -2045,7 +2045,7 @@ const EditWeek=()=><div style={{maxWidth:688}}>
   <div style={{borderTop:line,marginTop:11,paddingTop:8}}><button style={back} onClick={()=>setEdit({...edit,items:[...edit.items,{p:"BeeOrder",t:"",s:[]}]})}>+ Accomplishment</button></div>
 </div>;
 return <div className="cx-page">
-  <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><h1 className="cx-h1">Work Log</h1>{(winStart>oldest||winEnd<tw)&&<div style={{display:"flex",gap:3}}><button className="cx-arrow" aria-label="Earlier weeks" disabled={winStart<=oldest} onClick={()=>setS(x=>({...x,end:cxPlus(x.end,-35)}))}>‹</button><button className="cx-arrow" aria-label="Later weeks" disabled={winEnd>=tw} onClick={()=>setS(x=>{const n=cxPlus(x.end,35);return {...x,end:n>tw?tw:n};})}>›</button></div>}</div>
+  <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><h1 className="cx-h1">Record</h1>{(winStart>oldest||winEnd<tw)&&<div style={{display:"flex",gap:3}}><button className="cx-arrow" aria-label="Earlier weeks" disabled={winStart<=oldest} onClick={()=>setS(x=>({...x,end:cxPlus(x.end,-35)}))}>‹</button><button className="cx-arrow" aria-label="Later weeks" disabled={winEnd>=tw} onClick={()=>setS(x=>{const n=cxPlus(x.end,35);return {...x,end:n>tw?tw:n};})}>›</button></div>}</div>
   <section aria-label="Work per day" className="wl-chart" style={{marginTop:19,overflowX:"auto"}}><div style={{minWidth:900}}>
     <div style={{display:"flex"}}>{months.map(m=><button key={m.m} className="cx-day" onClick={()=>{const x=allWeeks.find(k=>cxPlus(k,3).slice(0,7)===m.m);if(x)pickWeek(x);}} style={{flex:m.n+" 1 0",minWidth:0,height:32,borderRadius:6,padding:"0 8px",textAlign:"left",fontSize:13,fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",background:"transparent",color:s.month===m.m?"#000000":"#6b6b6b"}}>{m.n>5?label(m.m):""}</button>)}</div>
     <div style={{display:"flex"}}>{weeks.map(w=>{const on=w===weekOn;return <button key={w} className="cx-day" aria-label={"Week of "+cxRange(w)} onClick={()=>pickWeek(w)} style={{flex:"1 1 0",minWidth:0,borderRadius:8,padding:"10px 6px 6px",display:"block",textAlign:"left",background:on?"#f7f7f7":"transparent"}}>
@@ -2317,7 +2317,7 @@ useEffect(()=>{if(!taskSaved.current||!sbUrl||!sbKey)return;clearTimeout(taskTim
 const loadTasks=async()=>{if(!taskSaved.current||taskTimer.current||unsavedTasks().length)return;try{const t=await sbFetchAll(sbUrl,sbKey,"tasks?select=*&order=created_at.desc,id");if(!taskTimer.current&&!unsavedTasks().length)takeTasks(t);}catch(e){}};
 const deleteTaskRow=id=>{setTasks(ts=>ts.filter(t=>t.id!==id));if(taskSaved.current)taskSaved.current.delete(id);if(sbUrl&&sbKey)sbFetch(sbUrl,sbKey,"tasks?id=eq."+id,"DELETE").catch(()=>setSyncStatus("Delete failed to save"));};
 const loadWorkWeeks=async(url,key)=>{try{const w=await sbFetchAll(url,key,"work_weeks?select=*&order=week.desc");setWorkWeeks(w);}catch(e){setWorkWeeks(null);}};
-const saveWeek=w=>{setWorkWeeks(ws=>[w,...(ws||[]).filter(x=>x.week!==w.week)]);if(sbUrl&&sbKey)sbSave("work_weeks",[{week:w.week,headline:w.headline||"",items:w.items||[],updated_at:new Date().toISOString()}]).catch(()=>setSyncStatus("Work Log change failed to save"));};
+const saveWeek=w=>{setWorkWeeks(ws=>[w,...(ws||[]).filter(x=>x.week!==w.week)]);if(sbUrl&&sbKey)sbSave("work_weeks",[{week:w.week,headline:w.headline||"",items:w.items||[],updated_at:new Date().toISOString()}]).catch(()=>setSyncStatus("Record change failed to save"));};
 /* Calendar colors: by project or by type. An untagged interaction takes the project most used for that person */
 const [calBy,setCalBy]=useState(()=>{try{return localStorage.getItem("cal_by")||"t";}catch(e){return "t";}});
 const pickCalBy=v=>{setCalBy(v);try{localStorage.setItem("cal_by",v);}catch(e){}};
@@ -2700,7 +2700,7 @@ return(
 {showCapture&&<CaptureSheet onClose={()=>setShowCapture(false)} contacts={contacts} projects={projects} runCapture={runCapture} onSave={saveCaptured}/>}
 <header className="bar"><nav aria-label="Main">
 <button className="logo" onClick={()=>goTab("dashboard")}>Collective</button>
-<span className="links">{[["dashboard","Dashboard"],["brief","Brief"],["worklog","Work Log"],["deals","Deals"],["contacts","Contacts"],["interactions","Interactions"],["calendar","Calendar"],["projects","To Do"]].map(([k,l])=>{const on=tab==="projects"?(projViewNow==="worklog"?k==="worklog":k==="projects"):tab==="groups"?k==="contacts":tab===k;return <button key={k} aria-current={on?"page":undefined} onClick={()=>{if(k==="worklog"||k==="projects")setProjView0({v:k==="worklog"?"worklog":"board",t:Date.now()});goTab(k==="worklog"?"projects":k);}}>{l}</button>;})}</span>
+<span className="links">{[["dashboard","Dashboard"],["brief","Brief"],["worklog","Record"],["deals","Deals"],["contacts","Contacts"],["interactions","Interactions"],["calendar","Calendar"],["projects","To Do"]].map(([k,l])=>{const on=tab==="projects"?(projViewNow==="worklog"?k==="worklog":k==="projects"):tab==="groups"?k==="contacts":tab===k;return <button key={k} aria-current={on?"page":undefined} onClick={()=>{if(k==="worklog"||k==="projects")setProjView0({v:k==="worklog"?"worklog":"board",t:Date.now()});goTab(k==="worklog"?"projects":k);}}>{l}</button>;})}</span>
 {timer.running&&<button onClick={stopProjectTimer} title="Click to stop timer" style={{fontVariantNumeric:"tabular-nums"}}>{fmtTimer(timerDisplay)}</button>}
 <span style={{position:"relative"}}><button className="fill" onClick={()=>setAddMenu(o=>!o)} aria-expanded={addMenu}>Add</button>
 {addMenu&&<div onClick={()=>setAddMenu(false)} style={{position:"fixed",inset:0,zIndex:148}}/>}
