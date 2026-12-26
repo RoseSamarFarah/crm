@@ -294,6 +294,7 @@ button.kpr .n+span{display:none;}
 .b3-rl{color:#404040;}
 @media(max-width:700px){.b3{padding:14px 16px 14px;}.b3-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.b3-st:nth-child(3){border-left:0;}.b3-st:nth-child(n+3){border-top:1px solid #ececea;}
 .b3-fu{grid-template-columns:1fr;gap:16px;}.b3-row{grid-template-columns:1fr;gap:2px;}.b3-pl,.b3-pk,.b3-line,.b3-fc ul,.b3-rl{font-size:14px;}}
+@media(max-width:700px){.desk-app [style*="grid-template-columns: 168px"]{row-gap:2px!important;padding-bottom:14px!important;}}
 </style>
 </head>
 <body>
@@ -2699,7 +2700,7 @@ return(
 {showCapture&&<CaptureSheet onClose={()=>setShowCapture(false)} contacts={contacts} projects={projects} runCapture={runCapture} onSave={saveCaptured}/>}
 <header className="bar"><nav aria-label="Main">
 <button className="logo" onClick={()=>goTab("dashboard")}>Collective</button>
-<span className="links">{[["dashboard","Dashboard"],["brief","Brief"],["worklog","Work Log"],["contacts","Contacts"],["interactions","Interactions"],["calendar","Calendar"],["projects","To Do"],["deals","Deals"]].map(([k,l])=>{const on=tab==="projects"?(projViewNow==="worklog"?k==="worklog":k==="projects"):tab==="groups"?k==="contacts":tab===k;return <button key={k} aria-current={on?"page":undefined} onClick={()=>{if(k==="worklog"||k==="projects")setProjView0({v:k==="worklog"?"worklog":"board",t:Date.now()});goTab(k==="worklog"?"projects":k);}}>{l}</button>;})}</span>
+<span className="links">{[["dashboard","Dashboard"],["brief","Brief"],["worklog","Work Log"],["deals","Deals"],["contacts","Contacts"],["interactions","Interactions"],["calendar","Calendar"],["projects","To Do"]].map(([k,l])=>{const on=tab==="projects"?(projViewNow==="worklog"?k==="worklog":k==="projects"):tab==="groups"?k==="contacts":tab===k;return <button key={k} aria-current={on?"page":undefined} onClick={()=>{if(k==="worklog"||k==="projects")setProjView0({v:k==="worklog"?"worklog":"board",t:Date.now()});goTab(k==="worklog"?"projects":k);}}>{l}</button>;})}</span>
 {timer.running&&<button onClick={stopProjectTimer} title="Click to stop timer" style={{fontVariantNumeric:"tabular-nums"}}>{fmtTimer(timerDisplay)}</button>}
 <span style={{position:"relative"}}><button className="fill" onClick={()=>setAddMenu(o=>!o)} aria-expanded={addMenu}>Add</button>
 {addMenu&&<div onClick={()=>setAddMenu(false)} style={{position:"fixed",inset:0,zIndex:148}}/>}
