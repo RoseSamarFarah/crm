@@ -295,7 +295,7 @@ button.kpr .n+span{display:none;}
 @media(max-width:700px){.b3{padding:14px 16px 14px;}.b3-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.b3-st:nth-child(3){border-left:0;}.b3-st:nth-child(n+3){border-top:1px solid #ececea;}
 .b3-fu{grid-template-columns:1fr;gap:16px;}.b3-row{grid-template-columns:1fr;gap:2px;}.b3-pl,.b3-pk,.b3-line,.b3-fc ul,.b3-rl{font-size:14px;}}
 @media(max-width:700px){.desk-app [style*="grid-template-columns: 168px"]{row-gap:2px!important;padding-bottom:14px!important;}}
-.motto{margin:0 0 14px;padding:22px 24px 24px;text-align:center;}.motto-l{font-size:11px;font-weight:500;color:#8a8a8a;letter-spacing:0.08em;}.motto-r{width:20px;height:1px;background:#1a1a1a;margin:12px auto 13px;}.motto-t{font-size:15px;font-weight:400;color:#1a1a1a;letter-spacing:-0.01em;line-height:1.4;}
+.motto{margin:0 0 14px;padding:12px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;}.motto-l{font-size:11px;font-weight:600;color:#1a1a1a;padding-bottom:3px;border-bottom:1px solid #1a1a1a;white-space:nowrap;}.motto::after{content:"Motto of the Day";visibility:hidden;font-size:11px;font-weight:600;white-space:nowrap;}.motto-t{font-size:13px;font-weight:400;color:#1a1a1a;text-align:center;}@media(max-width:700px){.motto{grid-template-columns:1fr;gap:8px;padding:12px 16px;}.motto-l{justify-self:start;}.motto-t{text-align:left;font-size:14px;}.motto::after{display:none;}}
 </style>
 </head>
 <body>
@@ -1996,7 +1996,7 @@ const CxSeg=({on,onClick,children,small})=><button className="cx-seg" onClick={o
 function ToTop({onRefresh}){const [show,setShow]=React.useState(false);React.useEffect(()=>{const f=()=>setShow(window.scrollY>500);f();window.addEventListener("scroll",f,{passive:true});return()=>window.removeEventListener("scroll",f);},[]);return <button className={"totop"+(show?" on":"")} aria-label="Back to top and refresh" title="Back to top and refresh" onClick={()=>{window.scrollTo({top:0,behavior:"smooth"});onRefresh&&onRefresh();}}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 13V3"/><path d="M3.5 7.5L8 3l4.5 4.5"/></svg></button>;}
 const MOTTOS=["Excellence in the basics","All that matters is what you think of yourself","You do your part and God will do the rest","For the sake of this moment, it would have been enough","This is it","Never blame anyone but yourself","Let it all work out","Trust yourself","People see in you what you see in yourself","How you do anything is how you do everything","Choose your hard","This or something better","Leave it all on the table"];
 function MottoOfDay(){const d=new Date();const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);const t=MOTTOS[((n%MOTTOS.length)+MOTTOS.length)%MOTTOS.length];
- return <div className="card motto"><div className="motto-l">Motto of the Day</div><div className="motto-r"/><div className="motto-t">{t}</div></div>;}
+ return <div className="card motto"><div className="motto-l">Motto of the Day</div><div className="motto-t">{t}</div></div>;}
 function WorkLogPage({workLog,interactions,contacts,projects,workWeeks,saveWeek,addWorkLog,openInteraction,jump}){
 const td=today(),tw=cxMon(td);
 const [s,setS]=useState({kind:"week",key:tw,month:td.slice(0,7),end:tw,f:-1});
@@ -2766,7 +2766,6 @@ return(
 )):<div style={{fontSize:12,color:"#999",padding:"10px 0"}}>No reminders</div>;})()}
 </div>
 </div>
-<MottoOfDay/>
 <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr)",gap:14,marginBottom:14,alignItems:"stretch"}}>
 <div className="card" style={{padding:"16px 20px",display:"flex",flexDirection:"column"}}>
 <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
@@ -2800,6 +2799,7 @@ return(
 <KeyProjects projects={projects} tasks={tasks} onOpen={id=>{setProjView0({v:"board",p:id,t:Date.now()});goTab("projects");}}/>
 </div>
 </div>
+<MottoOfDay/>
 </div>
 )}
 {/* CONTACTS LIST */}
